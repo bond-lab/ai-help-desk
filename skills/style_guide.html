@@ -389,17 +389,38 @@ file's name (e.g. <code>"paper.tex"</code>) instead of <code>t</code>. If the pr
 \newcommand{\nd}[1]{\textbf{\textsf{#1}}}
 </code></pre>
 <h3 id="interlinear-glossed-text">Interlinear Glossed Text</h3>
-<p>Use <code>gb4e.sty</code> for numbered linguistic examples:</p>
-<pre><code class="language-latex">\usepackage{gb4e}
-\let\eachwordone=\itshape    % italicize the source line
+<p>Use <code>langsci-gb4e.sty</code> (Language Science Press's version of <code>gb4e</code>, with
+<code>cgloss</code> and <code>\jambox</code> built in) for numbered linguistic examples, not plain
+<code>gb4e</code>:</p>
+<pre><code class="language-latex">\usepackage{langsci-gb4e}    % from Language Science Press; not plain gb4e
+\examplesitalics             % italicize the source line and single-line examples
 </code></pre>
 <pre><code class="language-latex">\begin{exe}
   \ex
   \gll manmosu-wa zetumetu-shita \\
        mammoth-\textsc{top} die.out-\textsc{pst} \\
-  \glt ``Mammoths died out'' [jpn]
+  \glt ``Mammoths died out'' \jambox{[jpn]}
 \end{exe}
 </code></pre>
+<p><code>\jambox</code> sets the language code flush right on the translation line.</p>
+<h3 id="attribute-value-matrices">Attribute-Value Matrices</h3>
+<p>Use <code>langsci-avm.sty</code> (on CTAN) for feature structures, not <code>avm.sty</code>:</p>
+<pre><code class="language-latex">\usepackage{langsci-avm}
+</code></pre>
+<pre><code class="language-latex">\begin{exe}
+  \ex
+  \avm{[\type*{head-marker}
+        cat  &amp; [ head &amp; \1 \\
+                 val  &amp; \2 ] \\
+        dtrs &amp; &lt; [ head &amp; \1 ], [ val &amp; \2 ] &gt; ]}
+\end{exe}
+</code></pre>
+<ul>
+<li>Write features in lower case: the package sets them in small caps</li>
+<li><code>\type*{...}</code> for the type heading a matrix</li>
+<li>Tags as <code>\1</code>, <code>\2</code>; lists as <code>&lt; ... &gt;</code></li>
+<li>An AVM can go inside an <code>exe</code> example, a footnote, or a tree node</li>
+</ul>
 <h3 id="citations-with-natbib">Citations with natbib</h3>
 <pre><code class="language-latex">\usepackage{natbib}
 

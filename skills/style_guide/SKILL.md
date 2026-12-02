@@ -349,11 +349,13 @@ file's name (e.g. `"paper.tex"`) instead of `t`. If the project also has a
 
 ### Interlinear Glossed Text
 
-Use `gb4e.sty` for numbered linguistic examples:
+Use `langsci-gb4e.sty` (Language Science Press's version of `gb4e`, with
+`cgloss` and `\jambox` built in) for numbered linguistic examples, not plain
+`gb4e`:
 
 ```latex
-\usepackage{gb4e}
-\let\eachwordone=\itshape    % italicize the source line
+\usepackage{langsci-gb4e}    % from Language Science Press; not plain gb4e
+\examplesitalics             % italicize the source line and single-line examples
 ```
 
 ```latex
@@ -361,9 +363,34 @@ Use `gb4e.sty` for numbered linguistic examples:
   \ex
   \gll manmosu-wa zetumetu-shita \\
        mammoth-\textsc{top} die.out-\textsc{pst} \\
-  \glt ``Mammoths died out'' [jpn]
+  \glt ``Mammoths died out'' \jambox{[jpn]}
 \end{exe}
 ```
+
+`\jambox` sets the language code flush right on the translation line.
+
+### Attribute-Value Matrices
+
+Use `langsci-avm.sty` (on CTAN) for feature structures, not `avm.sty`:
+
+```latex
+\usepackage{langsci-avm}
+```
+
+```latex
+\begin{exe}
+  \ex
+  \avm{[\type*{head-marker}
+        cat  & [ head & \1 \\
+                 val  & \2 ] \\
+        dtrs & < [ head & \1 ], [ val & \2 ] > ]}
+\end{exe}
+```
+
+- Write features in lower case: the package sets them in small caps
+- `\type*{...}` for the type heading a matrix
+- Tags as `\1`, `\2`; lists as `< ... >`
+- An AVM can go inside an `exe` example, a footnote, or a tree node
 
 ### Citations with natbib
 
