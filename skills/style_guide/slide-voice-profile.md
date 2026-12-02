@@ -408,7 +408,7 @@ on, so rules 6 and 12 are not reasons to remove overlays or the `\AtBeginSection
    unlike him.
 6. **Overlays (past practice only).** He used `\pause`/`<n->` in 1 of 562 frames, a legacy of
    `foils`. Do not flag overlays: he wants to use them more (see the note above).
-7. **Emphasis and boxes.** At most one emphasised term per frame, in about a quarter of frames:
+7. **Emphasis and boxes.** Use emphasis sparingly: about a quarter of his frames have any, as
    `\txx`, `\textbf` or `\ul`, never `\alert`. Blocks appear in about 2% of frames, columns in
    none, and `exampleblock`/`alertblock` never.
 8. **Punctuation.** Colons as labels (about 16 per 1,000 words) and parenthetical glosses (about
