@@ -1,0 +1,74 @@
+\documentclass[xetex]{beamer}
+
+\author[Bond]{Francis \textbf{Bond}} 
+
+\institute[Palacký]{\href{https://bond-lab.github.io/}{Computational Linguistics Lab}
+\\[1ex]  Asian Studies  \& Sinofon Center \&  General Linguistics
+\\[1ex]  Palacký University, Olomouc, Czechia
+\\[1.5ex] \url{<bond@ieee.org>}}
+
+
+
+
+\usepackage{fontspec}
+\defaultfontfeatures{Ligatures=TeX}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}
+\setmonofont{Inconsolata} % good IPA fonts
+
+\usetheme{Boadilla}
+\usecolortheme{seahorse}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{itemize items}[circle]
+\setbeamertemplate{itemize subitem}[triangle]
+%\setbeamertemplate{footline}[frame number]
+\setbeamerfont{block body example}{size=\small}
+\setbeamerfont{block title example}{size=\small}  % optional: adjust title too
+% ---- Section outline slide ----
+\AtBeginSection[]{
+  \begin{frame}
+    \frametitle{Roadmap}
+    \small
+    \tableofcontents[currentsection, hideothersubsections]%, hideallsubsections]
+  \end{frame}
+}
+\logo{\includegraphics[width=15mm]{img/UP_logo_FF_horizont_en.png}}
+
+% ---- other packages
+\usepackage{tikz}
+
+% ---- Linguistics
+
+\usepackage{langsci-gb4e}
+\usepackage{langsci-avm}
+
+% ---- Formatting
+
+\usepackage[normalem]{ulem}
+\newcommand{\ul}{\uline}
+\newcommand{\ull}{\uuline}
+\newcommand{\udl}{\dashuline}
+\newcommand{\uwl}{\uwave}
+
+\usepackage[e,f,j]{mtg2e}
+\newcommand{\cmn}{\mtciteform}
+\newcommand{\kor}{\mtciteform}
+\renewcommand{\mtcitestyle}[1]{\textcolor{teal}{\textit{#1}}}
+
+\usepackage{relsize,xspace}
+\newcommand{\txx}[1]{\textbf{\textcolor{blue}{#1}}}
+
+
+\begin{document}
+\maketitle
+
+
+\end{document}
+
+%%% Local Variables:
+%%% coding: utf-8
+%%% mode: latex
+%%% TeX-PDF-mode: t
+%%% TeX-engine: xetex
+%%% TeX-master: t
+%%% End:

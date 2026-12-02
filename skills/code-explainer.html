@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>code-explainer &mdash; AI Help Desk</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+    integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+    crossorigin="anonymous">
+  <style>
+    body { padding-top: 3.5rem; }
+    main { max-width: 50rem; }
+    h1 { font-size: 1.8rem; } h2 { margin-top: 2rem; font-size: 1.4rem; }
+    h3 { font-size: 1.15rem; margin-top: 1.5rem; }
+    table { font-size: 0.9rem; }
+    pre { background: #f6f8fa; padding: 0.8rem; border-radius: 4px; }
+    blockquote { border-left: 4px solid #ccc; padding-left: 1rem; color: #444; }
+    .front { background: #f6f8fa; padding: 0.8rem 1rem; border-radius: 4px; }
+    section.file { border-top: 2px solid #dee2e6; margin-top: 3rem; padding-top: 1rem; }
+  </style>
+</head>
+<body>
+<nav class="navbar fixed-top navbar-dark bg-dark py-1">
+  <div class="container">
+    <a href="https://bond-lab.github.io/" class="navbar-brand">CL Lab (凡土研)</a>
+    <a href="../" class="navbar-text text-light">AI Help Desk</a>
+  </div>
+</nav>
+<main class="container my-4">
+<h1>code-explainer</h1>
+<p class="front">Build an interactive HTML explainer for a script (background, intuition, code walkthrough, quiz) from the real code and data, versioned so it can be refined.</p>
+<p><a class="btn btn-primary btn-sm" href="code-explainer.zip">Download code-explainer.zip</a> &nbsp; Files: <a href="code-explainer/SKILL.md"><code>SKILL.md</code></a> &middot; <a href="code-explainer/explainer_check.py"><code>explainer_check.py</code></a></p>
+<h1 id="code-explainer">Code explainer</h1>
+<p>Turn a finished script into an HTML document a human can learn from. The
+explainer is generated <em>from</em> the code, so the <code>.py</code> stays a normal file with
+nothing to keep in sync — a lighter-weight answer to "make it understandable"
+than literate programming. Modelled on Geoffrey Litt's <em>explain-diff</em>.</p>
+<h2 id="when-to-use">When to use</h2>
+<ul>
+<li>"explain this script", "build a walkthrough", "make a code explainer".</li>
+<li>"refine the explainer" / a follow-up that changes an existing one.</li>
+</ul>
+<h2 id="structure">Structure</h2>
+<p>One continuous page with a table of contents:</p>
+<ol>
+<li><strong>Background</strong> — the domain, from beginner overview to the specifics this code
+   needs. Define the terms, each with real examples (see <em>Show examples</em>).</li>
+<li><strong>Intuition</strong> — the core idea on concrete data, with a diagram (semantic
+   HTML/CSS, never ASCII) and a small worked table of real rows.</li>
+<li><strong>Code</strong> — a walkthrough grouped by execution flow, each part with a
+   <code>file:line</code> reference and the few lines that matter.</li>
+<li><strong>Quiz</strong> — ~5 medium multiple-choice questions on the substance (not wording).
+   Shuffle the options on load; vary their length; show the reason either way.</li>
+</ol>
+<p>Add appendices as asked (a SPARQL primer, a glossary, …).</p>
+<h2 id="show-examples">Show examples</h2>
+<p>Readers learn a category from its members, not its name. Every set, class,
+filter, hierarchy or transformation the code relies on gets concrete examples,
+<strong>pulled from the data the script actually uses</strong> — never made up.</p>
+<ul>
+<li><strong>Sets and filters</strong> — list several members, and several near-misses the
+  filter excludes (and why). A filter such as <code>lexfile == "noun.person"</code> is
+  explained by <em>teacher, nurse, Czech, mother</em> being in it and <em>lioness, door</em>
+  not — and by noting that <em>Czech</em> and <em>mother</em> pass the filter but are not what
+  the project is after.</li>
+<li><strong>Hierarchies</strong> — show a path from the root to a leaf
+  (<em>person → adult → professional → educator → teacher</em>) and a few siblings at
+  each level, so "transitive hyponym of X" has faces. Include a branch that
+  surprises (a hyponym of <em>person</em> that is not a role).</li>
+<li><strong>Transformations</strong> — one real input and its output per function
+  (<code>offset("ntumc-cs-03395514-n")</code> → <code>03395514-n</code>), not just the rule.</li>
+<li><strong>Counts</strong> — put the first few items behind each number in a table, in both
+  languages when the data is bilingual.</li>
+<li><strong>Output</strong> — a real run's first lines, in <code>&lt;pre class="data"&gt;</code>.</li>
+</ul>
+<p>Get them by querying the data with a few lines of the same library the script
+uses (keep the snippet in the page or the version note, so the reader can
+re-run it). Say which version of the data they came from. Rule of thumb: no
+abstract noun in the Background or Intuition without three concrete instances
+beside it.</p>
+<h2 id="build-it">Build it</h2>
+<ul>
+<li>If a design skill for Artifacts is available, load it before writing the page.</li>
+<li>Write a <strong>self-contained</strong> HTML file: inline CSS and JS, no external fonts,
+  CDNs, or images. Light <em>and</em> dark via CSS-custom-property tokens
+  (<code>prefers-color-scheme</code> + <code>:root[data-theme=…]</code>). Responsive. Code in <code>&lt;pre&gt;</code>
+  with <code>overflow-x:auto; white-space:pre</code>.</li>
+<li>Ground every claim in the real code; use real examples and real numbers.</li>
+<li>The file is body content only (no <code>&lt;!doctype&gt;</code>/<code>&lt;html&gt;</code>/<code>&lt;head&gt;</code>/<code>&lt;body&gt;</code>) so
+  the Artifact wrapper can host it; it still opens fine in a browser.</li>
+</ul>
+<h2 id="version-it">Version it</h2>
+<p>Keep the history visible so readers see how it changed:</p>
+<pre><code>&lt;name&gt;.v0.html   &lt;name&gt;.v1.html   &lt;name&gt;.v2.html   ...
+&lt;name&gt;.html  -&gt;  symlink to the latest version
+</code></pre>
+<p>Each refinement is a <strong>new</strong> <code>vN</code> file; repoint the symlink; the live URL tracks
+the symlink. Save a short note of the prompt that produced each version.</p>
+<h2 id="publish-and-refine">Publish and refine</h2>
+<ul>
+<li>Publish the symlink path as an Artifact. Re-publishing the <strong>same file path</strong>
+  keeps the <strong>same URL</strong>, so you share the link once and keep improving behind it.</li>
+<li>To refine: read the feedback, edit into a new <code>vN</code>, repoint the symlink,
+  re-publish. Repeat.</li>
+</ul>
+<h2 id="caveats-required">Caveats (required)</h2>
+<p>An explainer is AI-generated and can be wrong — a misread line, an invented
+detail, a stale number. Guard against it, in the page and in the process:</p>
+<ul>
+<li>Ground every claim in the real file; give <code>file:line</code> references the reader can
+  open.</li>
+<li>Pin numbers to an actual run, or label them illustrative — never invent counts.</li>
+<li>Put a visible caveat near the top ("generated from the code; verify against the
+  source; run it") and a short "How much to trust this" section.</li>
+<li>The quiz answers must follow from the code; where one disagrees, the code wins.</li>
+<li>Have a second reader — a person or another model — check it against the source
+  before it is shared.</li>
+<li>Run <code>explainer_check.py</code> (in this skill's folder) after each revision — it
+  flags identifiers, <code>file:line</code> refs, and links in the page that do not check
+  out against the source. It is the mechanical half; the reader is the other.
+  Mark example-output blocks <code>&lt;pre class="data"&gt;</code> so it skips them: they are
+  data to look at, not claims about the code.</li>
+<li>Stamp provenance in the page: the date it was generated, the model, and the
+  source file's version (a commit hash or mtime), so staleness is visible.</li>
+</ul>
+<h2 id="the-recipe-in-one-line">The recipe, in one line</h2>
+<p>Point at a script → ask for background/intuition/code/quiz, with real examples
+from the data → read it → ask for the next fix → keep each version → link the
+latest.</p>
+<hr>
+<p class="small text-muted">Licence: CC BY 4.0.
+  <a href="index.html">All skills</a> &middot; <a href="../">AI Help Desk</a></p>
+</main>
+</body>
+</html>

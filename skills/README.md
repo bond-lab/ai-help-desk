@@ -1,6 +1,7 @@
 # Shareable skills
 
-Four skills: three for checking writing and one for understanding code, from the Computational Linguistics
+Six skills: four for writing (checking it, and measuring your own voice), one for
+understanding code, and an example style guide, from the Computational Linguistics
 Lab, Palacký University Olomouc. Text CC BY 4.0, except `the-editor`, which is
 MIT (see its `LICENSE`).
 
@@ -9,6 +10,8 @@ MIT (see its `LICENSE`).
 | `de-slop` | Rewrites *your own* drafts to remove the marks of machine prose. Proposes every change before editing. |
 | `code-explainer` | Turns a script into an HTML page you can learn from: background, intuition, a walk through the code, and a quiz. `explainer_check.py` flags names, line references and links that do not match the source. |
 | `the-editor` | A blunt seven-audit review of a paper (abstract, introduction, sections, argument, prose, citations, overall), filed as a report. Never edits your files. Has an R&R mode for checking a response to referees. |
+| `voice-profile` | Measures your own writing from before you used AI and writes a profile per genre (papers, slides, letters, ...) that `de-slop` checks drafts against. Two standard-library Python scripts do the counting. |
+| `style_guide` | Francis Bond's own style guide, with his measured paper and slide profiles, shared as an example. His style may not be yours: use it as a model for writing down your own. |
 | `slop-audit` | Read-only check of *someone else's* paper or student work. Separates hard evidence (invented citations, left-in LLM text) from weak stylistic signals. |
 
 Stylistic signals alone are not evidence: automatic detection is unreliable.
@@ -20,8 +23,8 @@ Stylistic signals alone are not evidence: automatic detection is unreliable.
   Needs *Settings → Capabilities → Create and edit files* switched on.
 - **Claude Code:** unzip into `~/.claude/skills/`.
 
-`de-slop` works better with a profile of your own writing; a skill to build
-one is in preparation.
+`de-slop` works better with a profile of your own writing: build one with
+`voice-profile`.
 
 ## Credits
 

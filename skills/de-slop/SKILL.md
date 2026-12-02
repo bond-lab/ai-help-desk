@@ -33,7 +33,10 @@ Then read the document in full before producing any rewrites.
 
 If the user has a voice profile (a file such as `voice-profile.md` that
 records their own measured writing habits: sentence length, punctuation and
-transition rates, openings, titles), read it. Use it as a second check: flag
+transition rates, openings, titles), read it. The `voice-profile` skill
+builds one per genre, with an index (`README.md`, by default in
+`~/.claude/voice/`) that says which profile fits which kind of document:
+read the index first and use the profile for this draft's genre. Use it as a second check: flag
 prose that drifts from their measured voice, and make rewrites match their
 habits rather than a generic academic voice. If there is no profile, use the
 patterns below alone.

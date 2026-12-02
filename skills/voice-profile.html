@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>voice-profile &mdash; AI Help Desk</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+    integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+    crossorigin="anonymous">
+  <style>
+    body { padding-top: 3.5rem; }
+    main { max-width: 50rem; }
+    h1 { font-size: 1.8rem; } h2 { margin-top: 2rem; font-size: 1.4rem; }
+    h3 { font-size: 1.15rem; margin-top: 1.5rem; }
+    table { font-size: 0.9rem; }
+    pre { background: #f6f8fa; padding: 0.8rem; border-radius: 4px; }
+    blockquote { border-left: 4px solid #ccc; padding-left: 1rem; color: #444; }
+    .front { background: #f6f8fa; padding: 0.8rem 1rem; border-radius: 4px; }
+    section.file { border-top: 2px solid #dee2e6; margin-top: 3rem; padding-top: 1rem; }
+  </style>
+</head>
+<body>
+<nav class="navbar fixed-top navbar-dark bg-dark py-1">
+  <div class="container">
+    <a href="https://bond-lab.github.io/" class="navbar-brand">CL Lab (凡土研)</a>
+    <a href="../" class="navbar-text text-light">AI Help Desk</a>
+  </div>
+</nav>
+<main class="container my-4">
+<h1>voice-profile</h1>
+<p class="front">Measure your own pre-AI writing and build a voice profile per genre (papers, slides, letters, ...) that de-slop and drafting can check against. Descriptive, not prescriptive.</p>
+<p><a class="btn btn-primary btn-sm" href="voice-profile.zip">Download voice-profile.zip</a> &nbsp; Files: <a href="voice-profile/SKILL.md"><code>SKILL.md</code></a> &middot; <a href="voice-profile/references/profile-template.md"><code>references/profile-template.md</code></a> &middot; <a href="voice-profile/scripts/collect.py"><code>scripts/collect.py</code></a> &middot; <a href="voice-profile/scripts/measure.py"><code>scripts/measure.py</code></a></p>
+<h1 id="voice-profile">Voice Profile</h1>
+<p>Build a <strong>descriptive</strong> profile of how one person actually writes, measured
+from their own writing from before they used AI. Each genre (papers, slides,
+reference letters, emails, grant proposals, lecture notes, ...) gets its own
+profile, because one person writes differently in each: a writer who never
+says <em>I</em> in a paper may use it on every other slide. A short index ties the
+profiles together, says which to use when, and records the habits shared
+across all genres.</p>
+<p>The profiles are for checking drafts (<code>/de-slop</code> reads them) and for drafting
+in the person's voice. They record what the writer <em>does</em>, with numbers. They
+are not advice about what anyone <em>should</em> do.</p>
+<p>Typical invocations:</p>
+<ul>
+<li>"build my voice profile from my papers in ~/papers"</li>
+<li>"add a slides profile" / "add a profile for my reference letters"</li>
+<li>"update my paper profile with the 2019-2022 papers"</li>
+</ul>
+<hr />
+<h2 id="step-1-setup">Step 1: Setup</h2>
+<p>Ask, unless already given:</p>
+<ol>
+<li><strong>Genres.</strong> Which kinds of writing? Suggest the ones that matter for
+   checking drafts: papers, slides, letters (references, support), emails,
+   proposals, teaching notes. One profile per genre; start with one or two.</li>
+<li><strong>Sources.</strong> For each genre, where the files are (folders or files;
+   <code>.tex</code>, <code>.md</code>, <code>.txt</code>, <code>.docx</code>, <code>.odt</code>, <code>.pptx</code>, <code>.pdf</code>). In the Claude app,
+   ask the person to upload a zip.</li>
+<li><strong>Authorship.</strong> Only text the person wrote: sole- or first-authored, and
+   not heavily edited by coauthors. Coauthored text blurs the profile.</li>
+<li><strong>Cutoff.</strong> Only writing from before they used AI assistance. Default:
+   before 2023-01-01 (ChatGPT was released at the end of November 2022).
+   Ask when they started using AI; a later cutoff is fine if they did.</li>
+<li><strong>Where to save.</strong> Default <code>~/.claude/voice/</code> in Claude Code. In the
+   Claude app, the profiles are produced as files to download (see
+   "In the Claude app" below).</li>
+<li><strong>Privacy.</strong> Letters and emails name other people. The profile must not:
+   quote phrases with names, institutions or details that identify anyone
+   (anonymise as <code>[Name]</code>, <code>[University]</code>), and must not list file paths of
+   private documents. The intermediate corpus stays in the scratch/working
+   directory, not next to the profile.</li>
+</ol>
+<p>Aim for at least 15,000 words per prose genre (10-20 papers; 40+ letters or
+emails) and at least 10 decks for slides. Fewer works, but say how few in
+the profile.</p>
+<h2 id="step-2-collect-one-genre-at-a-time">Step 2: Collect (one genre at a time)</h2>
+<pre><code class="language-bash">S=&lt;this skill's directory&gt;/scripts
+W=&lt;working directory, e.g. the scratchpad&gt;/voice
+python3 $S/collect.py --genre paper --out $W ~/papers/ACL ~/papers/LREC ...
+python3 $S/collect.py --genre slides --kind slides --out $W ~/talks
+python3 $S/collect.py --genre letter --kind prose --before 2023-01-01 --out $W ~/letters
+</code></pre>
+<p><code>collect.py</code> keeps documents dated before the cutoff (date from a year in the
+path, then <code>\date{}</code>/text, then file time), strips LaTeX, lists, tables,
+figures, maths, code, citations and footnotes, and drops near-duplicates
+(80% overlap of 3-word shingles; the later version is kept). For slides it
+also drops frames repeated almost unchanged in a later deck. It writes
+<code>&lt;genre&gt;.jsonl</code> and <code>&lt;genre&gt;-manifest.tsv</code>.</p>
+<p><strong>Then check the manifest yourself.</strong> This step matters most:</p>
+<ul>
+<li>Remove documents that are not this genre. A folder of "letters" often holds
+  referee reports, forms and admin mail. Read the first lines of each
+  candidate to classify it.</li>
+<li>Remove documents mostly written by someone else (coauthor-heavy, student
+  drafts, quoted material, templates).</li>
+<li>Check documents dated only by file time (<code>mtime</code>): copying resets it.</li>
+<li>Cap a long series (yearly updates, reissued letters) at about three.</li>
+</ul>
+<p>Write the kept paths to a list (or edit the manifest) and collect again:</p>
+<pre><code class="language-bash">python3 $S/collect.py --genre letter --kind prose --out $W --list $W/letter-keep.tsv
+</code></pre>
+<p>Record what was dropped and why: it goes in the profile's Corpus section.</p>
+<h2 id="step-3-measure">Step 3: Measure</h2>
+<pre><code class="language-bash">python3 $S/measure.py $W/paper.jsonl            # -&gt; paper-measures.md / .json
+python3 $S/measure.py --compare $W/*-measures.json   # once there are 2+ genres
+</code></pre>
+<p>Prose measures: sentence and paragraph length (percentiles, spread, uniform
+paragraphs), punctuation per 1,000 words, pronouns, sentence-initial words
+and transitions (with comma habits), hedges, intensifiers, words common in
+generic AI prose (zeros are informative), contrast frames, spelling choices,
+signature n-grams, headings, first sentences and last paragraphs. Slide
+measures: frames per deck, words per frame and per bullet, nesting, bullet
+endings and capitals, title length, case and questions, emphasis, overlays,
+columns and blocks.</p>
+<p>The counts are regex heuristics without a tagger. The sentence splitter is
+imperfect around lists and abbreviations; the passive count is rough. Report
+numbers with sensible rounding and do not build rules on small differences.</p>
+<h2 id="step-4-read">Step 4: Read</h2>
+<p>Numbers do not capture everything. Read, for each genre:</p>
+<ul>
+<li>every first sentence and last paragraph in the measures report;</li>
+<li>at least five documents in full (or 15 decks' titles plus five decks);</li>
+<li>the signature n-grams in context.</li>
+</ul>
+<p>Note, with counts where you can:</p>
+<ul>
+<li><strong>Openings and closings.</strong> How documents, sections and paragraphs start;
+  how they end (papers: conclusion pattern; slides: last frames; letters:
+  salutation, opener sentence, closing formula, sign-off).</li>
+<li><strong>Characteristic phrasings.</strong> 8-12 verbatim sentences that sound most like
+  the person, each with its source year (anonymised for private genres).
+  Say what habits they show (counting things out loud, plain verbs, how they
+  concede a limit, how they show a reaction).</li>
+<li><strong>Genre specifics.</strong> Papers: headings, titles, how results are reported.
+  Slides: title style, opening and closing frames, visual devices. Letters:
+  length by type, praise vocabulary, strength markers, how limits are
+  stated. Emails: greeting, sign-off, length, how requests are phrased.</li>
+</ul>
+<p>Use <code>references/profile-template.md</code> for the section order.</p>
+<h2 id="step-5-write-the-profile">Step 5: Write the profile</h2>
+<p>Write <code>&lt;genre&gt;-voice-profile.md</code> from the template. Rules:</p>
+<ul>
+<li>Descriptive throughout: <em>what they do</em>, measured. If the person has a
+  style guide of their own, add a short section on where practice differs
+  from it, without judging either.</li>
+<li>Every number from the measures, rounded; no invented figures.</li>
+<li>The last section, <strong>Using this profile</strong>, is what <code>/de-slop</code> reads. Give
+  8-12 numbered rules. Each states the habit, the number, and what to flag:
+  "Median sentence about 19 words; a draft whose median is outside 15-24 is
+  unlike them." Include the words and transitions they never use (from the
+  zero counts) as an explicit flag list.</li>
+</ul>
+<h2 id="step-6-write-or-update-the-index">Step 6: Write or update the index</h2>
+<p><code>README.md</code> in the profiles directory (template at the end of
+<code>references/profile-template.md</code>):</p>
+<ul>
+<li>a table of genre → profile file → how to recognise a draft of that genre
+  (<code>\documentclass{beamer}</code> → slides; <code>\documentclass{letter}</code> or a letter
+  folder → letter; otherwise paper);</li>
+<li><strong>shared habits</strong>: words and phrases at zero in every genre (from
+  <code>--compare</code>), spelling choices, punctuation that holds everywhere;</li>
+<li><strong>how the genres differ</strong>: the cross-genre table with a sentence on each
+  real difference (person, sentence length, dashes).</li>
+</ul>
+<h2 id="step-7-check-with-the-person">Step 7: Check with the person</h2>
+<p>Show the index and the <em>Using this profile</em> rules, and ask about anything
+surprising ("You never start a sentence with <em>But</em>: 0 in 3,446 sentences.
+Does that match how you think you write?"). A surprise is usually either a
+real habit they had not noticed or a corpus problem (a coauthor's paper, a
+mis-dated file). Fix corpus problems by re-collecting, not by editing
+numbers. Then tell them where the files are and how to use them.</p>
+<hr />
+<h2 id="using-the-profiles">Using the profiles</h2>
+<ul>
+<li><strong>With <code>/de-slop</code>:</strong> it looks for a voice profile; point it at the index
+  (in Claude Code, mention <code>~/.claude/voice/README.md</code> in <code>CLAUDE.md</code>, e.g.
+  "My voice profiles are in ~/.claude/voice/; read README.md to pick one").</li>
+<li><strong>When drafting:</strong> ask for the draft "in my voice, following my
+  <genre> profile", then run <code>/de-slop</code> on it.</li>
+<li><strong>Updating:</strong> add older documents and re-run; never add text written with
+  AI help after the cutoff, or the profile starts measuring the model.</li>
+</ul>
+<h2 id="in-the-claude-app">In the Claude app</h2>
+<p>The scripts need only Python's standard library, so they run in the app's
+code sandbox (<em>Settings → Capabilities → Create and edit files</em> must be on).
+Upload a zip of the documents; PDFs work, but <code>.docx</code>, <code>.tex</code> or <code>.txt</code> give
+cleaner counts. Download the finished profiles and add them to a Project's
+files, so every chat in that Project can use them, or put them in a personal
+skill folder next to <code>de-slop</code>.</p>
+<section class="file"><p class="text-muted">File <code>references/profile-template.md</code></p>
+<h1 id="profile-template">Profile template</h1>
+<p>Section order for <code>&lt;genre&gt;-voice-profile.md</code>. Drop sections that do not apply
+to the genre; keep <strong>Corpus</strong> first and <strong>Using this profile</strong> last. Tables
+for numbers, short paragraphs for interpretation.</p>
+<pre><code class="language-markdown"># &lt;Name&gt;: &lt;Genre&gt; Voice Profile (descriptive)
+
+What &lt;Name&gt; actually does in &lt;genre&gt;, measured from &lt;n&gt; of their own
+&lt;documents&gt; written before &lt;cutoff&gt;. Companion profiles: &lt;list&gt;. Built
+&lt;date&gt; with the voice-profile skill; the corpus and scripts' output stayed
+in a working directory, not here.
+
+## Corpus
+Selection rule (authorship, dates, genre); what was dropped and why
+(near-duplicates, coauthor-heavy, wrong genre, series cap); a table of
+documents (year, kind, words) unless the genre is private, in which case
+give counts by type and year only. Caveats: small corpus, coauthors,
+heuristic counts.
+
+## Length
+Prose: sentence median/mean, percentiles, SD, short and long shares,
+adjacent difference; paragraph length, one-sentence and uniform
+paragraphs. Slides: frames per deck, words per frame, bullets per frame,
+words per bullet, nesting. Letters/emails: words and paragraphs by type.
+
+## Punctuation (per 1,000 words)
+Em-dash (spaced or not), en-dash, semicolon, colon, parentheses, question
+and exclamation marks, e.g./i.e./etc., contractions. Spelling choices.
+
+## Person and voice
+we / I / you rates, sentences starting with each, passive share, the
+commonest *we*/*I* + verb pairs.
+
+## Openings
+Document, section and paragraph openers, with counts and examples.
+
+## Hedges, intensifiers and words they avoid
+Table of hedges and intensifiers with rates; the generic-AI word list with
+the zeros spelled out; contrast frames.
+
+## Transitions
+Favoured and rare sentence-initial transitions (% of sentences), comma
+habits, mid-sentence *but* / *however*.
+
+## &lt;Genre-specific sections&gt;
+Papers: Conclusions; Headings and structure; Titles.
+Slides: Frame titles; Visual devices (emphasis, overlays, columns,
+blocks); Openings and closings of decks.
+Letters: Structure (salutation, opener, self-introduction, evidence,
+closing, sign-off); Strength of recommendation; Weaknesses and limits.
+Emails: Greeting and sign-off; length; how requests are made.
+
+## Characteristic phrasings (verbatim)
+8-12 numbered sentences with year, anonymised where needed, then one
+paragraph naming the habits they show.
+
+## Where practice differs from &lt;their style guide&gt;   (optional)
+
+## Using this profile
+8-12 numbered rules for checking a draft: habit + number + what to flag.
+Cover length, paragraphing, transitions to flag, dash and punctuation
+rates, person, hedges and intensifiers, openings, closings, genre
+specifics, and the explicit never-used word list.
+</code></pre>
+<h2 id="index-template-readmemd">Index template (<code>README.md</code>)</h2>
+<pre><code class="language-markdown"># &lt;Name&gt;: Voice Profiles
+
+Descriptive profiles of &lt;Name&gt;'s own writing before &lt;cutoff&gt;, one per
+genre. Use the one that matches the draft; use the shared habits for
+anything else.
+
+| Genre | Profile | Use for | Corpus |
+|---|---|---|---|
+| Papers | `paper-voice-profile.md` | articles, chapters, reports | 20 papers, 71k words |
+| Slides | `slides-voice-profile.md` | Beamer or PowerPoint decks | 28 decks, 539 frames |
+| Letters | `letter-voice-profile.md` | reference and support letters | 82 letters |
+
+## Shared habits (all genres)
+- Never used in any genre: ...
+- Spelling: ...
+- Punctuation that holds everywhere: ...
+
+## How the genres differ
+&lt;cross-genre table from measure.py --compare&gt;, then one sentence per real
+difference (e.g. *I* is absent from papers but normal on slides and in
+letters).
+</code></pre></section>
+<hr>
+<p class="small text-muted">Licence: CC BY 4.0.
+  <a href="index.html">All skills</a> &middot; <a href="../">AI Help Desk</a></p>
+</main>
+</body>
+</html>

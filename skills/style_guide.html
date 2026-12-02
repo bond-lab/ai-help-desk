@@ -1,0 +1,2184 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>style_guide &mdash; AI Help Desk</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+    integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+    crossorigin="anonymous">
+  <style>
+    body { padding-top: 3.5rem; }
+    main { max-width: 50rem; }
+    h1 { font-size: 1.8rem; } h2 { margin-top: 2rem; font-size: 1.4rem; }
+    h3 { font-size: 1.15rem; margin-top: 1.5rem; }
+    table { font-size: 0.9rem; }
+    pre { background: #f6f8fa; padding: 0.8rem; border-radius: 4px; }
+    blockquote { border-left: 4px solid #ccc; padding-left: 1rem; color: #444; }
+    .front { background: #f6f8fa; padding: 0.8rem 1rem; border-radius: 4px; }
+    section.file { border-top: 2px solid #dee2e6; margin-top: 3rem; padding-top: 1rem; }
+  </style>
+</head>
+<body>
+<nav class="navbar fixed-top navbar-dark bg-dark py-1">
+  <div class="container">
+    <a href="https://bond-lab.github.io/" class="navbar-brand">CL Lab (凡土研)</a>
+    <a href="../" class="navbar-text text-light">AI Help Desk</a>
+  </div>
+</nav>
+<main class="container my-4">
+<h1>style_guide</h1>
+<p class="front">Francis Bond&#x27;s writing and presentation style guide. Use when drafting, editing, or reviewing his papers, theses, Beamer slides, tables, linguistic examples (IGT), citations, or AI-use disclosures.</p>
+<p><a class="btn btn-primary btn-sm" href="style_guide.zip">Download style_guide.zip</a> &nbsp; Files: <a href="style_guide/SKILL.md"><code>SKILL.md</code></a> &middot; <a href="style_guide/img/UP_logo_FF_horizont_en.png"><code>img/UP_logo_FF_horizont_en.png</code></a> &middot; <a href="style_guide/img/logo.pdf"><code>img/logo.pdf</code></a> &middot; <a href="style_guide/img/logo.svg"><code>img/logo.svg</code></a> &middot; <a href="style_guide/slide-voice-profile.md"><code>slide-voice-profile.md</code></a> &middot; <a href="style_guide/template-beamer.pdf"><code>template-beamer.pdf</code></a> &middot; <a href="style_guide/template-beamer.tex"><code>template-beamer.tex</code></a> &middot; <a href="style_guide/voice-profile.md"><code>voice-profile.md</code></a></p>
+<blockquote>
+<p><strong>Shared as an example.</strong> This is Francis Bond's own style guide, with
+measured profiles of his papers (<code>voice-profile.md</code>) and slides
+(<code>slide-voice-profile.md</code>). His style may not be yours. Use it as a model
+for writing down your own conventions, and measure your own voice with the
+<code>voice-profile</code> skill. Paths such as <code>~/git/bunko</code> refer to his machines;
+the letter profile it mentions is not included because it is built from
+private letters.</p>
+</blockquote>
+<h1 id="francis-bond-writing-and-presentation-style-guide">Francis Bond: Writing and Presentation Style Guide</h1>
+<p>Based on Francis Bond's "(Computational) Linguistic Style Guidelines" (v2.1, 2013) and related materials.</p>
+<p>This guide says what to do. <code>voice-profile.md</code>, in this directory, measures what Francis actually does: sentence length, punctuation and transition rates, openings, conclusions and titles, from 20 of his sole- or first-authored papers (2005–2022). Read it when drafting or de-slopping his prose, and follow its rules of thumb where they are more specific than this guide.</p>
+<p><code>slide-voice-profile.md</code> does the same for his Beamer slides: bullet length, frame size, titles, emphasis, openings and closings, from 28 of his decks (2009–2022). Read it when drafting or de-slopping his slides. Its rules on overlays and roadmaps describe the older <code>foils</code> habits he wants to move away from; for those, follow §III of this guide.</p>
+<p><code>letter-voice-profile.md</code> does the same for his reference and recommendation letters: length by letter type, salutation, opener, self-introduction, praise vocabulary, evidence, limits and closing, from 82 of his letters (2004–2022). Read it when drafting or de-slopping a reference letter; the <code>rules/</code> of this guide that concern papers (no <em>I</em>, roadmap paragraphs, conclusions) do not apply to letters.</p>
+<hr />
+<h2 id="i-writing-style">I. WRITING STYLE</h2>
+<h3 id="a-opening-and-structure">A. Opening and Structure</h3>
+<ul>
+<li><strong>Practical problem first</strong>: lead with the concrete problem, not a literature review</li>
+<li><strong>Simple to complex</strong>: provide intuition before formalism</li>
+<li><strong>Explicit roadmap</strong>: tell readers what's coming</li>
+</ul>
+<h3 id="b-sentence-level-style">B. Sentence-Level Style</h3>
+<p><strong>Prefer active, direct construction</strong></p>
+<ul>
+<li>"We show that..." not "It is shown that..."</li>
+<li>"Our results demonstrate..." not "These results can be interpreted as demonstrating..."</li>
+<li>"This paper provides..." not "This paper aims to provide..."</li>
+</ul>
+<p><strong>Use subordinate clauses to set up tension, then resolve it</strong></p>
+<p><strong>Em-dashes for clarification without breaking flow</strong></p>
+<ul>
+<li>Use to add precision without a full parenthetical digression</li>
+</ul>
+<h3 id="c-things-not-to-write">C. Things NOT to Write</h3>
+<p>Avoid these — they weaken claims and bore readers (based on Green &amp; Morgan, 1996).</p>
+<p><strong>Hedges</strong>: <em>should, may, can, some, seem, considered, likely</em>, scare quotes</p>
+<p><strong>Intensifiers and self-congratulation</strong>: <em>simply, easily, strongly, clearly, naturally, intuitive(ly), obviously, certainly, quite, rather, very</em></p>
+<blockquote>
+<p>When you write "It is clear that..." or "Obviously..." it often signals the opposite. If it were obvious, why argue for it? Let the assertion stand on its own. If it can't, spell out the argument in more detail.</p>
+</blockquote>
+<p><strong>Unnecessarily personalizing</strong>: <em>I submit, I maintain, I claim, I propose</em></p>
+<ul>
+<li>Use first person for describing experiments; use third person for theoretical claims — it forces you to talk about the relation of ideas to each other, not your relation to the ideas</li>
+</ul>
+<p><strong>Repetition as litany</strong>: do not copy-paste the same formulation of a claim every time you refer to it. Restate in varied terms — it shows understanding, and keeps readers awake. Verbatim repetition implies you don't know any other way to say what you mean.</p>
+<h3 id="d-technical-precision">D. Technical Precision</h3>
+<ul>
+<li><strong>Define before using</strong>: never use notation without explicit definition</li>
+<li><strong>Number and name assumptions</strong>: <em>Assumption 1 (Relevance). For all k...</em></li>
+<li><strong>State conditions before results</strong>: propositions state conditions upfront; interpretation follows in text, not in the proposition itself</li>
+<li><strong>Running example</strong>: find a single example or quote that can illustrate the whole discussion</li>
+</ul>
+<h3 id="e-connecting-to-literature">E. Connecting to Literature</h3>
+<ul>
+<li>Explicitly state how your approach differs: "This issue is distinct from the Freedman (2008) critique..."</li>
+<li>Give credit generously; never claim priority without evidence</li>
+<li>Reference figures and tables inline: "(Figure 1)"; never orphan them without discussion</li>
+</ul>
+<hr />
+<h2 id="ii-figures-and-tables">II. FIGURES AND TABLES</h2>
+<ul>
+<li>Plan tables to fit the page without crowding; leave white space between columns</li>
+<li>Minimize lines: no vertical rules unless necessary; no unnecessary horizontal rules — maximize the data-ink ratio (Tufte, 2001)</li>
+<li>Column heads should be short; use numbers or letters with explanations if longer headings are needed</li>
+<li>Text columns: left-justified; number columns: right-justified</li>
+<li>Align numbers on the decimal point; use consistent decimal places; avoid spurious precision</li>
+<li>Use thousands separators: 20,000 not 20000</li>
+<li><strong>Bold the best result</strong> in each column or row — standard in computational linguistics; makes results easy to scan</li>
+<li>Captions go below; only the initial letter capitalized; include a concise title and optionally a brief explanation</li>
+<li>Refer to tables and figures as "Table X" / "Figure X" (capitalized first letter); never "the following table" or "the preceding figure"</li>
+<li>Number all tables and figures if there are more than one</li>
+</ul>
+<hr />
+<h2 id="iii-presentation-style">III. PRESENTATION STYLE</h2>
+<h3 id="a-slide-design">A. Slide Design</h3>
+<ul>
+<li>Large, bold titles; 2–3 levels of bullets maximum</li>
+<li>Color sparingly (blue or red for key points); white space is your friend</li>
+<li>Center equations; box or highlight the key result; build equations step by step; no more than 2–3 equations per slide</li>
+<li>Incremental revelation with overlays: setup → problem → solution</li>
+<li>Look for the structure hiding in a list: a comparison, a before/after or a who-did-what is a table, not bullets</li>
+</ul>
+<h3 id="b-flow">B. Flow</h3>
+<ul>
+<li><strong>Open with the result</strong>: straight after the title, one slide with what was done (with numbers) and the one sentence the audience should remember; then the self-introduction and roadmap</li>
+<li>Write that sentence down before making slides; it goes on the opening slide and again on the summary</li>
+<li>Roadmap slide early; return to it between sections. Each roadmap costs a slide, so keep to about five sections and merge small ones</li>
+<li>Start from the audience's problem, not only yours (<em>You probably have one too</em>)</li>
+<li><strong>Skeptic slide</strong> (<em>A Skeptic Would Say</em>): the audience's strongest objections, in their words, each with an answer; place it before the limitations or conclusions. It also seeds the questions</li>
+<li>Title test: reading only the titles should show the argument. Make the key slides say what they show, within six words (<em>540 Commits, Mostly Checking</em>, not <em>What It Took</em>); leave topic titles elsewhere</li>
+<li>Motivation before math: "Why should you care?" → concrete example → formal treatment</li>
+<li>Dedicate 3–4 slides to a worked running example; use consistent color scheme and formatting throughout</li>
+</ul>
+<h3 id="c-results">C. Results</h3>
+<ul>
+<li>Side-by-side comparison tables (standard vs. proposed); highlight differences; include confidence intervals</li>
+<li>Figure fonts must be readable from the back of the room; annotate key features directly on plots</li>
+<li>One message per chart; label lines directly instead of using a legend; highlight the one or two numbers that matter instead of showing a whole table</li>
+<li>"Key Takeaway" slide after complex sections: 1–2 sentences in large font</li>
+</ul>
+<h3 id="d-conclusion">D. Conclusion</h3>
+<ul>
+<li>"What We Did" slide: bullets, not paragraphs; link back to motivation</li>
+<li>"What Should Researchers Do?": actionable recommendations; point to code/packages if relevant</li>
+<li>End with contributions, not future work</li>
+<li>Close by returning to the opening problem, as an invitation (<em>What have you left almost finished?</em>)</li>
+</ul>
+<p>Several points in B–D are adapted from Alessandro Spina's <em>Rhetoric of Decks</em>
+(github.com/aspi6246/Claude-Code-Skills-for-Academics). Deliberately not
+adopted: one idea per slide, statement titles on every slide, and dropping the
+summary and thanks slides. They conflict with <code>slide-voice-profile.md</code>.</p>
+<hr />
+<h2 id="iv-anti-patterns">IV. ANTI-PATTERNS</h2>
+<p><strong>Writing</strong></p>
+<ul>
+<li>Starting with a literature review</li>
+<li>Introducing notation without definition</li>
+<li>Propositions without stated assumptions</li>
+<li>Results without interpretation</li>
+<li>Burying limitations in footnotes</li>
+<li>Passive constructions: "It is shown that..."</li>
+<li>Equations without context</li>
+</ul>
+<p><strong>Presentations</strong></p>
+<ul>
+<li>Walls of text</li>
+<li>
+<blockquote>
+<p>3 equations per slide</p>
+</blockquote>
+</li>
+<li>Skipping motivation</li>
+<li>No roadmap</li>
+<li>Tiny fonts on figures</li>
+<li>Ending with "Future Work" (end with contributions instead)</li>
+<li>Technical details in main slides (move to appendix)</li>
+<li><strong>Contrastive aphorisms</strong> — <em>X is not Y</em>, <em>not X but Y</em>, <em>It's not X, it's Y</em>
+  (<em>"Precision is not pedantry"</em>, <em>"a slip is not cosmetic — it misleads"</em>,
+  <em>"Augmentation, not automation"</em>). He does not use slogan scaffolding; state
+  the point plainly and let the concrete bullet above it carry the weight.
+  (slide-voice-profile §11)</li>
+<li><strong>Em-dash overuse</strong> — he joins a label to a comment with <code>---</code> but <em>sparingly</em>
+  (~2.4 per 1,000 words, at most ~8 per deck; more than 5/1,000 is an AI tell).
+  Default to a <strong>colon</strong> for a label→comment (<em>substantial: the guidelines
+  work</em>) or a comma; reserve <code>---</code> for a title or a closing line.
+  (slide-voice-profile §8)</li>
+<li><strong>Vague borrowed metaphors</strong> — <em>a figure you can poke</em>, <em>a speed regulator</em>,
+  <em>cognitive debt</em> used as decoration. Say the concrete thing (<em>a chart shows
+  the outliers a table hides</em>; <em>spot-check a sample before trusting the whole</em>).</li>
+<li><strong>Abstraction with no example</strong> — he values examples highly ("showing is
+  crucial"). Every abstract claim wants a concrete instance, ideally with a real
+  number or form (<em>e.g. past→pastka</em>, <em>all 1,919 role-noun synsets</em>).</li>
+<li><strong>Flat bullet lists</strong> — he nests in about half of frames. Use a second-level
+  sub-bullet, often to hold the concrete example under the claim.</li>
+</ul>
+<hr />
+<h2 id="v-linguistic-conventions">V. LINGUISTIC CONVENTIONS</h2>
+<p><em>Conventions specific to linguistics writing.</em></p>
+<h3 id="a-typography-for-linguistic-forms">A. Typography for Linguistic Forms</h3>
+<table class="table table-sm">
+<thead>
+<tr>
+<th>Purpose</th>
+<th>Style</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cited linguistic forms; book and journal titles</td>
+<td><em>italics</em></td>
+<td>the word <em>grok</em>; <em>Journal of Martian Studies</em></td>
+</tr>
+<tr>
+<td>Lexemes</td>
+<td><strong><em>bold italics</em></strong></td>
+<td>the lexeme <strong><em>go</em></strong> (forms: <em>go, goes, gone, went</em>)</td>
+</tr>
+<tr>
+<td>Technical terms (first occurrence); emphasis</td>
+<td>SMALL CAPITALS</td>
+<td></td>
+</tr>
+<tr>
+<td>Semantic/ontological concepts</td>
+<td><strong>bold sans</strong></td>
+<td>dog₁ is a kind of animal₁</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Do <strong>not</strong> use italics for foreign words in ordinary use: a-priori, ad hoc, inter alia, ipso facto, prima facie — all without italics (LSA, 1988)</li>
+<li>Do <strong>not</strong> use italics for emphasis; use SMALL CAPS instead</li>
+<li>Check journal preference: some (e.g., <em>Machine Translation</em>) prefer <strong>bold</strong> for emphasis over SMALL CAPS</li>
+</ul>
+<h3 id="b-punctuation">B. Punctuation</h3>
+<ul>
+<li>Quotation mark precedes other punctuation unless the mark is part of the quoted matter:</li>
+<li>The word means 'cart', not 'horse'. He writes, 'This is false.' Does that mean 'You heard me'?</li>
+<li><strong>Never</strong> use quotation marks to enclose a cited linguistic example — use italics instead</li>
+<li>Double quotes for titles of shorter works: journal articles, book chapters, episode titles: "The One Where Chandler Can't Cry"</li>
+<li>Parentheses enclose optional elements: <em>NTT uses the money (that) it earns</em></li>
+<li>Square brackets enclose relevant context: <em>a knowledge [of Japanese]</em></li>
+<li>Footnote markers come <strong>after</strong> punctuation</li>
+</ul>
+<h3 id="c-cited-forms-and-glosses">C. Cited Forms and Glosses</h3>
+<ul>
+<li>Cited forms always in italics, even when set out on a separate line: the suffix <em>-s</em>, the word <em>like</em>, the construction <em>mich friert</em></li>
+<li>Phonetic/phonemic transcription in square brackets or slants: [s], /layk/ — never underscore or change fonts inside the brackets</li>
+<li>Non-Latin-alphabet forms must be transliterated (this applies to Greek too), unless there is a cogent reason for the original script</li>
+<li>For Japanese: use Hepburn romanization; double or macron long vowels (<em>toozen</em> or <em>tōzen</em>); be consistent with <em>shi/si, ji/zi, chi/ti, tsu/tu</em></li>
+</ul>
+<p><strong>Interlinear Glossed Text (IGT)</strong> — follow the Leipzig Glossing Rules (Comrie et al., 2008):</p>
+<pre><code>(1) manmosu-wa    zetumetu-shita
+    mammoth-TOP   die.out-PST
+    &quot;Mammoths died out&quot; [jpn]
+</code></pre>
+<ul>
+<li>Left-align examples and glosses word-by-word (not morpheme-by-morpheme)</li>
+<li>SMALL CAPS for grammatical elements in glosses; lower-case for lexical material</li>
+<li>Underline the portions of the example critical to the argument</li>
+<li>Hyphens separate corresponding components; full stops mark components unseparated in the source</li>
+<li>Keep the same number of tokens and hyphens in source and gloss line</li>
+<li>Tag each IGT with the ISO 639-3 language code in square brackets at end of the translation line</li>
+<li>Final punctuation goes inside the quotation mark</li>
+<li>Be consistent about capitalizing and punctuating example sentences; example words/phrases should not be capitalized or punctuated</li>
+<li>Cite primary sources of examples; avoid quoting at second hand</li>
+<li>Refer to examples as "(12)" or "(17a–b)" in text; do not begin a sentence with a parenthesized example number</li>
+<li>You may optionally add the original orthographic form on a line above the transliteration</li>
+<li>More detail here:  https://www.eva.mpg.de/lingua/resources/glossing-rules.php</li>
+<li>Wikipedia conventions here:  https://en.wikipedia.org/wiki/List_of_glossing_abbreviations</li>
+</ul>
+<p><strong>Foreign-language glosses</strong>:</p>
+<ul>
+<li>First occurrence: cited form followed immediately by gloss in double quotes, no comma: Japanese <em>hitsuji</em> "sheep" is a noun</li>
+<li>Comma only if required by the sentence: Latin <em>ovis</em> "sheep", <em>equus</em> "horse", and <em>canis</em> "dog" are nouns</li>
+</ul>
+<h3 id="d-abbreviations">D. Abbreviations</h3>
+<ul>
+<li>Abbreviations ending in a lower-case letter take a period; those ending in upper-case do not</li>
+<li>Language names as adjectives: abbreviated (OE, Jap., Ger., Gk. not Gr.); as nouns: not abbreviated (<em>the meaning of</em> OE <em>guma</em> vs. the meaning of <em>guma</em> in Old English)</li>
+<li>Grammatical terms directly attached to forms: abbreviated (1sg., 2pl., 3sg. impf.); elsewhere: spelled out (the Latin imperfect)</li>
+<li>Explain all non-self-explanatory abbreviations; list them separately when numerous</li>
+<li>Keep abbreviations out of running prose — limit to glosses, tables, figures, and formulae</li>
+</ul>
+<h3 id="e-bibliographic-references">E. Bibliographic References</h3>
+<ul>
+<li>Follow the <strong>Unified Style Sheet for Linguistics</strong> (Committee of Editors of Linguistics Journals): http://celxj.org/</li>
+<li>In-text citation: (Bloomfield, 1933) or (Hocket, 1964:240–241) — page numbers for the specific passage only, not the whole paper</li>
+<li>Integrated citation: "Bloomfield (1933:264) introduced the term..."</li>
+<li>Multiple citations: chronological order, semicolons: (Balda, 1980; Kamil, 1988; Pepperberg &amp; Funk, 1990)</li>
+<li>Exception: separate a major citation with "see also": (Minor, 2001; see also Adams, 1999; Storandt, 1997)</li>
+<li>Author names in bibliography: use full given names as they appear in the paper; only initialize if that is the author's own practice (thus Miller, Roy Andrew; but Palmer, F. R.)</li>
+<li>Use initials in-text only to disambiguate within a single article (N. Chomsky vs. C. Chomsky)</li>
+<li>In-text citations go in the body text, not footnotes, unless referring specifically to a statement in a footnote</li>
+</ul>
+<p><strong>Verifying references (mandatory).</strong> Every bibliography entry must be checked against a source before the paper is circulated. Never write one from memory. A reference that looks plausible is the most dangerous kind: in one paper, entries written from memory merged the title of one paper with the authors of another, invented page numbers, and gave a DOI that pointed to a different article.</p>
+<ul>
+<li><strong>Where to take entries from</strong>, in order of preference:
+  1. Francis's curated bib files in <code>~/git/bunko/bib/</code> (<code>mtg.bib</code> holds his own papers; <code>kpsewhich nlp.bib</code> resolves there). Entries with a <code>checked</code> field have already been verified.
+  2. The ACL Anthology <code>.bib</code> export.
+  3. The publisher, Crossref or DataCite record for the DOI.
+  4. For datasets, the release on Zenodo or GitHub.</li>
+<li><strong>What to check against the source:</strong> title, every author and their order, venue, year, pages, volume and number, the entry type (a chapter is <code>@incollection</code>, not <code>@article</code>), and that the URL or DOI resolves to <em>this</em> paper.</li>
+<li><strong>Check the claim too:</strong> the cited work must actually support the sentence it is cited for. A figure attributed to a paper must appear in that paper.</li>
+<li><strong>Datasets and resources:</strong> cite the version used, credit the people the release itself credits, and cite the part used where the resource asks for that (for example, a single WOLD vocabulary, not only WOLD).</li>
+<li><strong>When it cannot be verified,</strong> say so to the author. Do not guess, and do not fill in missing fields.</li>
+<li><strong>Inherited errors:</strong> fix errors found in the curated bib files at the source (<code>~/git/bunko/bib</code>), as well as in the paper.</li>
+</ul>
+<p><strong>Self-citation: at most 25%.</strong> No more than a quarter of the works cited may have Francis as an author (any position), and much less is fine. Check it whenever citations are added and before submission: count the distinct cited keys (from <code>\cite*{...}</code> in the uncommented source, including <code>\input</code> files), and how many of those bib entries list Bond among the authors. If the share is over 25%, say so and propose fixes. In order of preference:</p>
+<ol>
+<li>Cite other people's work where a claim rests on it (the standard reference for a resource or a tool, for example).</li>
+<li>Merge self-citations that support the same point.</li>
+<li>Drop self-citations the argument does not need.</li>
+</ol>
+<p>Never pad with irrelevant citations to dilute the share.</p>
+<h3 id="f-inclusive-language">F. Inclusive Language</h3>
+<ul>
+<li>Avoid masculine generics: "Everybody has their own preference" (not "his own preference")</li>
+<li>Do not add gendered modifiers or suffixes unnecessarily (<em>lady professor</em>, <em>male secretary</em>)</li>
+<li>Use parallel forms of reference: Mr Ogura and Ms Kamezaki (not Kentarou and Ms Kamezaki)</li>
+<li>Avoid religious expressions in technical use: "given that name because of..." (not "so christened because of...")</li>
+<li>Avoid stereotyping or demeaning content in examples</li>
+<li>Use gender-neutral names in examples: <em>Kim smiled</em> rather than <em>Mary smiled</em>; especially avoid male agent / female patient defaults</li>
+<li>When glossing, do not introduce gender-specificity or asymmetry absent in the original</li>
+</ul>
+<hr />
+<h2 id="vi-research-ethics-and-ai-transparency">VI. RESEARCH ETHICS AND AI TRANSPARENCY</h2>
+<h3 id="a-disclosing-ai-use-mandatory">A. Disclosing AI Use (mandatory)</h3>
+<p>Follow COPE (Committee on Publication Ethics) guidelines:</p>
+<ul>
+<li><strong>Always disclose</strong> AI tool use in manuscript writing, editing, data analysis, or code development</li>
+<li><strong>Name the specific tool and version</strong>: write the exact model name and version actually used (e.g. "Claude Opus 5.5 (Anthropic)"), not just "Claude" or "an AI assistant"</li>
+<li><strong>Authors remain fully responsible</strong> for all content, regardless of AI involvement — verify every result against source data</li>
+</ul>
+<h3 id="b-where-to-disclose">B. Where to Disclose</h3>
+<table class="table table-sm">
+<thead>
+<tr>
+<th>AI used for</th>
+<th>Where to disclose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Prose drafting or editing</td>
+<td>Acknowledgements section</td>
+</tr>
+<tr>
+<td>Analysis code development</td>
+<td>Methods / Data analysis subsection</td>
+</tr>
+<tr>
+<td>Figure generation</td>
+<td>Figure caption or Methods</td>
+</tr>
+</tbody>
+</table>
+<p>Example Acknowledgements sentence:</p>
+<blockquote>
+<p>[Model name and version] (Anthropic) assisted with prose drafting and editing throughout the manuscript, and with development of the statistical analysis code. All results were verified by the authors against the source data, and all content was reviewed and approved by the authors.</p>
+</blockquote>
+<p>Example Methods sentence:</p>
+<blockquote>
+<p>Analysis code was developed with assistance from [model name and version] (Anthropic); all results were verified by the authors against the source data.</p>
+</blockquote>
+<h3 id="c-the-transparency-principle">C. The Transparency Principle</h3>
+<p>Transparency about AI use is not optional and not a mark against the work — it is a mark of integrity. For papers that study AI, failing to disclose AI assistance in their own preparation would be an obvious inconsistency. Disclose early, disclose specifically, and state clearly what was verified by the authors.</p>
+<hr />
+<h2 id="vii-latex-implementation">VII. LATEX IMPLEMENTATION</h2>
+<p><em>LaTeX-specific suggestions for implementing the conventions above. See also Doug Arnold's LaTeX for Linguists: http://www.essex.ac.uk/linguistics/external/clmt/latex4ling/</em></p>
+<h3 id="engine-and-emacs-local-variables">Engine and Emacs local variables</h3>
+<p>Francis edits in Emacs with AUCTeX. Every main <code>.tex</code> file ends with a
+local-variables block after <code>\end{document}</code> that names the engine, so
+<code>C-c C-c</code> compiles with the right one. Use <code>xetex</code> for any paper with
+non-Latin script set through <code>fontspec</code>; drop the <code>TeX-engine</code> line for a
+pdfLaTeX paper.</p>
+<pre><code class="language-latex">%%% Local Variables:
+%%% mode: latex
+%%% TeX-master: t
+%%% TeX-engine: xetex
+%%% End:
+</code></pre>
+<p>In a file that is <code>\input</code> from a main file, set <code>TeX-master</code> to the main
+file's name (e.g. <code>"paper.tex"</code>) instead of <code>t</code>. If the project also has a
+<code>latexmkrc</code>, it should name the same engine (<code>$pdf_mode = 5;</code> for XeLaTeX).</p>
+<h3 id="typography-macros">Typography Macros</h3>
+<pre><code class="language-latex">% Technical terms (first occurrence) — define as small caps or bold in preamble
+\newcommand{\txx}[1]{\textsc{#1}}       % SMALL CAPS variant
+% \newcommand{\txx}[1]{\textbf{#1}}     % bold variant (some journals prefer)
+
+% Semantic/ontological concepts — bold sans
+\newcommand{\nd}[1]{\textbf{\textsf{#1}}}
+</code></pre>
+<h3 id="interlinear-glossed-text">Interlinear Glossed Text</h3>
+<p>Use <code>gb4e.sty</code> for numbered linguistic examples:</p>
+<pre><code class="language-latex">\usepackage{gb4e}
+\let\eachwordone=\itshape    % italicize the source line
+</code></pre>
+<pre><code class="language-latex">\begin{exe}
+  \ex
+  \gll manmosu-wa zetumetu-shita \\
+       mammoth-\textsc{top} die.out-\textsc{pst} \\
+  \glt ``Mammoths died out'' [jpn]
+\end{exe}
+</code></pre>
+<h3 id="citations-with-natbib">Citations with natbib</h3>
+<pre><code class="language-latex">\usepackage{natbib}
+
+\citep[p.~111]{key}      % (Huddleston, 1984, p. 111)
+\citet[p.~111]{key}      % Huddleston (1984, p. 111)
+\citealt[111]{key}       % Huddleston 1984, 111  (no parentheses)
+\citeauthor{key}         % Huddleston
+\citeyear{key}           % 1984
+</code></pre>
+<p>Multiple citations: list keys in chronological order within <code>\citep{}</code>, separated by commas.</p>
+<h3 id="tables">Tables</h3>
+<pre><code class="language-latex">\usepackage{booktabs}    % \toprule, \midrule, \bottomrule — no vertical rules
+\usepackage{mathpazo}    % Palatino: bold numbers same width as regular (good for bolding best results)
+\usepackage{siunitx}     % S column type — aligns numbers on decimal point
+</code></pre>
+<p>Use <code>\textbf{}</code> to bold the best result in each column. Prefer <code>booktabs</code> over <code>\hline</code> for cleaner tables with better data-ink ratio.</p>
+<h3 id="generated-figures-factstex">Generated Figures (<code>facts.tex</code>)</h3>
+<p>Never type a number that comes from data into the text by hand. Have the scripts that compute it write it to a JSON file, generate <code>facts.tex</code> from that file, <code>\input{facts}</code> in the preamble, and cite every figure by key. A rebuild then updates every figure in the paper at once, instead of requiring a hunt through the text, and stale numbers cannot survive a data change.</p>
+<ul>
+<li><strong>Pipeline:</strong> each resource's script writes its figures to <code>facts.json</code>. A small generator (<code>facts_tex.py</code>) turns every numeric leaf into a macro, keyed by a prefix plus the JSON path with dots (<code>kin.concepts.total</code>), and writes <code>facts.tex</code> with a header saying "Generated … do not edit by hand". Figures for several resources together get their own summed key (<code>all.ili.linked</code>), computed by the generator, not by hand.</li>
+<li><strong>Two macros:</strong></li>
+<li><code>\fact{key}</code> gives the figure in digits, for tables, parentheses, percentages and numbers with units.</li>
+<li><code>\factw{key}</code> is for running text: it spells out zero to nine (<em>four wordnets</em>), and gives digits from 10 up, as <code>\fact</code> does.</li>
+<li><strong>Formatting is done by the generator:</strong> integers get thousands separators (1,030), and other numbers get one decimal place (94.5).</li>
+<li><strong>Sentences:</strong> don't start a sentence with <code>\fact</code> or <code>\factw</code>. A figure of 10 or more would come out as digits, so rephrase.</li>
+<li><strong>Undefined keys must be loud:</strong> an unknown key prints a bold <strong>??</strong> and raises a LaTeX warning, so a missing figure is never silently blank. Check the log for <code>Undefined fact</code> before submission.</li>
+<li><strong>Overleaf:</strong> commit the generated <code>facts.tex</code> with the paper, because Overleaf can't run the scripts. Regenerate it in the repository and push.</li>
+</ul>
+<pre><code class="language-latex">% in facts.tex (generated)
+\newcommand{\fact}[1]{%
+  \ifcsname fact@#1\endcsname\csname fact@#1\endcsname
+  \else\textbf{??}\PackageWarning{facts}{Undefined fact `#1'}\fi}
+\newcommand{\factw}[1]{%
+  \ifcsname factw@#1\endcsname\csname factw@#1\endcsname\else\fact{#1}\fi}
+\expandafter\def\csname fact@kin.concepts.total\endcsname{306}
+\expandafter\def\csname fact@kin.concepts.restored\endcsname{2}
+\expandafter\def\csname factw@kin.concepts.restored\endcsname{two}
+</code></pre>
+<p>Reference implementations:</p>
+<ul>
+<li><code>~/git/paper-omw-mul/facts_tex.py</code>, with <code>\factw</code>, reading <code>omw-kinship</code> and <code>omw-pronoun</code>'s <code>facts.json</code>;</li>
+<li>the Cygnet paper (<code>~/papers/GWC/2027/cygnet</code>), whose <code>facts.tex</code> comes from <code>cygnet/scripts/paper_facts.py</code>.</li>
+</ul>
+<h3 id="beamer-presentation-template">Beamer Presentation Template</h3>
+<p>When creating or updating Beamer slides, read the canonical template first:
+<code>template-beamer.tex</code> (in the same directory as this skill file)</p>
+<p>It defines the standard font stack, theme, colour scheme, section-roadmap hook, logo, linguistics packages, and macros. Align any new or edited <code>.tex</code> presentation file with this template rather than reconstructing the preamble from scratch.</p>
+<hr />
+<h2 id="viii-acl-submissions-checks-that-are-easy-to-miss">VIII. ACL SUBMISSIONS: CHECKS THAT ARE EASY TO MISS</h2>
+<p>From the ACL formatting guidelines (https://acl-org.github.io/ACLPUB/formatting.html); the <code>acl.sty</code> template handles fonts, margins, rulers and link colours, so these are the things it cannot enforce. A workshop's call for papers overrides them.</p>
+<ul>
+<li><strong>Abstract: at most 200 words</strong>, plain text (no markup in the metadata copy). Count it after expanding macros: long abstracts are the most common breach.</li>
+<li><strong>Order after the main text:</strong> Conclusion → Limitations (required, titled exactly "Limitations") → Ethical Considerations (optional) → Acknowledgements → References → Appendices. Acknowledgements go <em>immediately before the references</em>; Limitations and Ethics follow the conclusion with no page break. None of these count toward the page limit, but they must not contain new experiments, figures or analysis.</li>
+<li><strong>Review version:</strong> no acknowledgements (an AI-use disclosure that identifies no one may stay). Appendices follow the same anonymity rules. Do not point reviewers to code or data they cannot reach: "anonymised for review" for the repository fails this, so use an anonymous mirror (e.g. anonymous.4open.science). Avoid URLs that name an author (a GitHub user name) until camera-ready.</li>
+<li><strong>Self-contained:</strong> reviewers need not read appendices, so nothing the argument depends on may live only there.</li>
+<li><strong>Non-Latin script:</strong> original, then a Latin transliteration, then the English gloss in single quotes — for every Chinese, Japanese, etc. word, even single words in a list.</li>
+<li><strong>Citations:</strong> never a parenthetical citation as a sentence constituent ("(Gusfield, 1997) showed" → "Gusfield (1997) showed"). Give DOIs wherever they exist; otherwise the ACL Anthology URL. Full author names, not initials. Cite the archival version, or the version actually used. Self-citations at most 25% of cited works (see §V.E).</li>
+<li><strong>PDF:</strong> A4 only (<code>pdfinfo</code> should say 595.276 x 841.89 pts); every font embedded (<code>pdffonts</code>: all "yes" under emb, including CJK fonts and fonts inside figures).</li>
+<li><strong>Figures and tables:</strong> at least one column wide, no text wrap, captions below, readable in greyscale (never colour alone), vector graphics or high-resolution images.</li>
+<li><strong>Title:</strong> title case, no markup, and identical to the title on the submission site.</li>
+<li><strong>Final version:</strong> one extra page of content; remove page numbers and ruler; add acknowledgements and authors (with ORCID where the venue asks).</li>
+</ul>
+<section class="file"><p class="text-muted">File <code>slide-voice-profile.md</code></p>
+<h1 id="francis-bond-slide-voice-profile-descriptive">Francis Bond: Slide Voice Profile (descriptive)</h1>
+<p>What Francis actually does on his own Beamer slides, measured from his pre-LLM decks. It is a
+companion to <code>voice-profile.md</code> (paper prose). <code>SKILL.md</code> §III says what he <em>recommends</em> for
+presentations, and this file says what he <em>does</em>. Where the two differ, the differences are listed
+near the end. Extracted 2026-10-26. The scripts (a Beamer frame/bullet parser plus a spaCy-based
+analysis) and the intermediate data were kept in a session scratchpad, not here.</p>
+<h2 id="corpus">Corpus</h2>
+<p>Beamer decks (<code>\documentclass{beamer}</code>) where Francis is the sole or first-listed author, dated
+before 2023 from the path, <code>\date{}</code> or venue. Paths are relative to <code>~/papers</code>.</p>
+<ul>
+<li><strong>Deduplication.</strong> Many talks reuse frames from earlier ones. Seven decks were dropped because
+  more than half of their frames recur almost unchanged in a later deck: <code>poss-idm</code> 2015, GWC 2016
+  CILI, LREC 2016 wn-senti, FOSSASIA 2016, ALOR 2016, the GlobaLex 2018 OMW keynote, and LREC 2022
+  Sensen (superseded by its Wrocław 2022 expansion). In the decks that remain, a frame was dropped
+  if its 3-word shingles overlapped 80% or more with a frame in a later deck. The <em>Dup</em> column
+  counts these.</li>
+<li><strong>Series cap.</strong> The yearly NTU-lab updates to DELPH-IN form a series, so it is capped at 3
+  (2016, 2019, 2022).</li>
+<li><strong>Quoted material.</strong> Twelve frames that are mostly quoted or generated text were left out: lists
+  of generated paraphrases, student and reviewer feedback, a quoted licence text, and a quoted
+  literary passage.</li>
+<li><strong>Course lectures.</strong> His pre-2023 course lectures at NTU (HG8011, HG2051, Language and the
+  Computer) were written in <code>foils</code>, not Beamer. The only pre-2023 Beamer lectures are the two
+  2022 Palacký introductory lectures.</li>
+<li><strong>Words.</strong> Words are counted after stripping LaTeX, math, IGT (<code>exe</code>/<code>xlist</code>/<code>\gll</code>), AVMs,
+  TikZ, verbatim/code and table cells. Table cells are counted separately: 3.6k words.</li>
+</ul>
+<table class="table table-sm">
+<thead>
+<tr>
+<th>Year</th>
+<th>Kind</th>
+<th>Source</th>
+<th style="text-align: right;">Frames</th>
+<th style="text-align: right;">Words</th>
+<th style="text-align: right;">Dup</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2009</td>
+<td>workshop talk (J/K NLP)</td>
+<td><code>Talks/2009/KHU/egad.tex</code></td>
+<td style="text-align: right;">28</td>
+<td style="text-align: right;">665</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>2012</td>
+<td>workshop talk (DELPH-IN)</td>
+<td><code>Talks/2012/DELPH-IN/slides.tex</code></td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">291</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>2015</td>
+<td>invited seminar (NTU TGIF)</td>
+<td><code>Talks/2015/NTU/tgif-poss.tex</code></td>
+<td style="text-align: right;">27</td>
+<td style="text-align: right;">1,155</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>2016</td>
+<td>project update (DELPH-IN)</td>
+<td><code>Talks/2016/DELPHIN/ntu-update.tex</code></td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">463</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>2016</td>
+<td>internal (grantsmanship)</td>
+<td><code>svn/cradle-grantmanship-trf/main.tex</code></td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">540</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>2017</td>
+<td>invited talk (Cambridge)</td>
+<td><code>Talks/2017/Cambridge/tutoring.tex</code></td>
+<td style="text-align: right;">28</td>
+<td style="text-align: right;">1,442</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>2017</td>
+<td>conference (NUS TEL)</td>
+<td><code>Talks/2017/NUS-TEL/2017-tel-ebc.tex</code></td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">707</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>2017</td>
+<td>conference panel (LDK)</td>
+<td><code>Talks/2017/LDK/cfwn-fcb.tex</code></td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">702</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>2018</td>
+<td>conference (LREC)</td>
+<td><code>LREC/2018/lrec-epigraph-slides.tex</code></td>
+<td style="text-align: right;">21</td>
+<td style="text-align: right;">731</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>2018</td>
+<td>workshop (LDL)</td>
+<td><code>LDK/2018/ldl-teaching-tagging.tex</code></td>
+<td style="text-align: right;">33</td>
+<td style="text-align: right;">1,847</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>2018</td>
+<td>invited talk (TUFS)</td>
+<td><code>Talks/2018/TUFS/goi.tex</code></td>
+<td style="text-align: right;">19</td>
+<td style="text-align: right;">534</td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr>
+<td>2018</td>
+<td>internal (DH cluster)</td>
+<td><code>LREC/2018/dh_cluster.tex</code></td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">498</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>2018</td>
+<td>invited talk (Olinco)</td>
+<td><code>Olinco/ml-ambiguity-slides.tex</code></td>
+<td style="text-align: right;">22</td>
+<td style="text-align: right;">1,126</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>2019</td>
+<td>conference (GWC)</td>
+<td><code>GWC/2019/gnwn/slides.tex</code></td>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">592</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>2019</td>
+<td>conference (GWC)</td>
+<td><code>GWC/2019/gwc-wn-senti/slides.tex</code></td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">700</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td>2019</td>
+<td>conference (GWC)</td>
+<td><code>GWC/2019/zipf/slides.tex</code></td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">561</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>2019</td>
+<td>invited talk (Alibaba)</td>
+<td><code>Talks/2019/AliBaba/hpsg-isf.tex</code></td>
+<td style="text-align: right;">60</td>
+<td style="text-align: right;">2,037</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>2019</td>
+<td>invited talk (Wrocław UT)</td>
+<td><code>Talks/2019/WUT/nlp-big-data.tex</code></td>
+<td style="text-align: right;">22</td>
+<td style="text-align: right;">1,344</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>2019</td>
+<td>project update (DELPH-IN)</td>
+<td><code>Talks/2019/DELPH-IN/ntu-update.tex</code></td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">376</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>2019</td>
+<td>internal (NTU data sharing)</td>
+<td><code>Talks/2019/NTU-Sharing/NTU-OMW.tex</code></td>
+<td style="text-align: right;">19</td>
+<td style="text-align: right;">683</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>2021</td>
+<td>seminar (Dagstuhl UNLID)</td>
+<td><code>Talks/2021/UNLID/synsem-fcb.tex</code></td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">306</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>2022</td>
+<td>invited talk (Tokyo)</td>
+<td><code>Talks/2022/Tokyo/omw.tex</code></td>
+<td style="text-align: right;">64</td>
+<td style="text-align: right;">2,925</td>
+<td style="text-align: right;">12</td>
+</tr>
+<tr>
+<td>2022</td>
+<td>conference (HPSG)</td>
+<td><code>HPSG/2022/2022-hpsg-ltdb-slides.tex</code></td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">1,018</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>2022</td>
+<td>invited talk (Wrocław)</td>
+<td><code>Talks/2022/Wroclaw/sense-sentiment.tex</code></td>
+<td style="text-align: right;">27</td>
+<td style="text-align: right;">1,293</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>2022</td>
+<td>project update (DELPH-IN)</td>
+<td><code>Talks/2022/DELPH-IN/ntu-update-2022.tex</code></td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">237</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>2022</td>
+<td>public talk (NLB, MT and AI)</td>
+<td><code>Talks/2022/NLB-AI/2022-nlb-mt-ai.tex</code></td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">563</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>2022</td>
+<td>lecture (Palacký intro)</td>
+<td><code>UPOL/Intro/model-meaning.tex</code></td>
+<td style="text-align: right;">17</td>
+<td style="text-align: right;">925</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>2022</td>
+<td>lecture (Palacký intro)</td>
+<td><code>UPOL/Intro/extra-proof.tex</code></td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">741</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>28 decks, 2009-2022</strong></td>
+<td></td>
+<td style="text-align: right;"><strong>562</strong></td>
+<td style="text-align: right;"><strong>25,002</strong></td>
+<td style="text-align: right;"></td>
+</tr>
+</tbody>
+</table>
+<p>The cleaned frames contain 2,581 bullets.</p>
+<p><strong>Caveats.</strong></p>
+<ul>
+<li>Most decks have coauthors in <code>\author</code>, but the slides are usually his own. The 2012 DELPH-IN
+  deck and the GWC 2019 Zipf deck have the most coauthor material.</li>
+<li>He comments out old frames instead of deleting them. Only uncommented frames were counted, so a
+  file can look much larger than the talk.</li>
+<li>The counts are regex heuristics plus spaCy (<code>en_core_web_sm</code>) for the sentence/fragment and
+  imperative tags. Treat them as rough to ±3 points.</li>
+<li>Linguistic examples outside IGT environments (e.g. <em>I scratch my head</em>) are still in the
+  counts. They inflate <em>I</em> and the full-sentence rate a little.</li>
+<li>There are only 7 conference decks; most of the corpus is invited talks and updates.</li>
+</ul>
+<h2 id="size-and-density">Size and density</h2>
+<table class="table table-sm">
+<thead>
+<tr>
+<th>Measure</th>
+<th style="text-align: right;">Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Frames per deck (median; range)</td>
+<td style="text-align: right;">16.5 (4-64); conference talks 12-30</td>
+</tr>
+<tr>
+<td>Words per deck (median)</td>
+<td style="text-align: right;">about 700</td>
+</tr>
+<tr>
+<td>Words per frame (median / mean)</td>
+<td style="text-align: right;">43 / 45; 90th pct 85</td>
+</tr>
+<tr>
+<td>Frames with no prose at all (figure, table, AVM or example only)</td>
+<td style="text-align: right;">67 (12%)</td>
+</tr>
+<tr>
+<td>Deck means of words per frame</td>
+<td style="text-align: right;">18-77; half the decks fall between 36 and 59</td>
+</tr>
+<tr>
+<td>Bullets per frame (all frames, median / mean)</td>
+<td style="text-align: right;">4 / 4.7</td>
+</tr>
+<tr>
+<td>Bullets per frame (frames that have a list)</td>
+<td style="text-align: right;">median 6, mean 6.7, 90th pct 11, max 29</td>
+</tr>
+<tr>
+<td>Frames with no list</td>
+<td style="text-align: right;">31%</td>
+</tr>
+</tbody>
+</table>
+<p>His frames are fairly full. About 45 words in six bullets is typical, and a frame of 10 or more
+bullets is not unusual (10% of frames with lists).</p>
+<h2 id="bullets">Bullets</h2>
+<table class="table table-sm">
+<thead>
+<tr>
+<th>Measure</th>
+<th style="text-align: right;">Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Words per bullet: median / mean</td>
+<td style="text-align: right;"><strong>7</strong> / 8.5</td>
+</tr>
+<tr>
+<td>10th / 25th / 75th / 90th pct</td>
+<td style="text-align: right;">2 / 4 / 11 / 17</td>
+</tr>
+<tr>
+<td>Bullets over 15 words / over 20 words</td>
+<td style="text-align: right;">12% / 5%</td>
+</tr>
+<tr>
+<td>Deck medians of words per bullet</td>
+<td style="text-align: right;">5-12 (most 5-8)</td>
+</tr>
+<tr>
+<td>Nesting: level 1 / 2 / 3</td>
+<td style="text-align: right;">57% / 40% / 3.5%</td>
+</tr>
+<tr>
+<td>Frames whose deepest level is 1 / 2 / 3</td>
+<td style="text-align: right;">155 / 207 / 27 (none deeper)</td>
+</tr>
+<tr>
+<td>Full sentences (finite verb + subject) vs fragments</td>
+<td style="text-align: right;">29% / 71%</td>
+</tr>
+<tr>
+<td>Full sentences by level (1 / 2 / 3)</td>
+<td style="text-align: right;">33% / 24% / 19%</td>
+</tr>
+<tr>
+<td>Capitalised first word</td>
+<td style="text-align: right;">79%</td>
+</tr>
+<tr>
+<td>Terminal punctuation</td>
+<td style="text-align: right;">none 69%, <code>)</code> 17%, <code>.</code> 6%, <code>?</code> 2.6%, <code>…</code> 2.3%, <code>:</code> 2.1%, <code>!</code> 1.3%</td>
+</tr>
+<tr>
+<td>Full-sentence bullets ending in a full stop</td>
+<td style="text-align: right;">12%</td>
+</tr>
+<tr>
+<td>Imperative bullets (spaCy)</td>
+<td style="text-align: right;">about 8% (<em>Add, Use, Identify, Look, Include, Write, Find, Make, Ask, Check</em>)</td>
+</tr>
+<tr>
+<td>Bullets opening with <em>So / But / And / Or</em></td>
+<td style="text-align: right;">2.5% (<em>So we go on to look in a corpus</em>)</td>
+</tr>
+</tbody>
+</table>
+<p>He writes fragment bullets that usually start with a capital letter and have <strong>no final full
+stop</strong>. That holds even for full sentences: 88% of his sentence bullets have no full stop.</p>
+<p>Second-level bullets are very common, used in 40% of bullets and in half the frames. Third-level
+bullets are rare, and there is never a fourth level. Sub-bullets are shorter than top-level
+bullets (7.0 vs 9.7 words).</p>
+<p>A bullet often ends with a parenthesis (17%) that holds a gloss, count, example, language list or
+source: <em>Dictionary definitions (en, ja, zh)</em>, <em>Found 6,129 examples (0.17: one in 574
+sentences)</em>, <em>70 morphological rules (inflection and derivation)</em>, <em>The data and code are released
+under an open licence at URL (MIT)</em>.</p>
+<p>The commonest first words of bullets are <em>The</em> (107), <em>We</em> (101), <em>I</em> (38), <em>This</em> (38), <em>A</em>
+(33), <em>It</em> (27), language names (<em>Japanese, English, Chinese</em>), <em>How</em> (21), <em>More</em>, <em>If</em>, <em>Some</em>.</p>
+<p><code>itemize</code> dominates: 829 lists against 16 <code>enumerate</code> and 1 <code>description</code>.</p>
+<h2 id="frame-titles">Frame titles</h2>
+<table class="table table-sm">
+<thead>
+<tr>
+<th>Measure</th>
+<th style="text-align: right;">Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Titled frames</td>
+<td style="text-align: right;">547 of 562 (15 untitled: title-like closers, plots)</td>
+</tr>
+<tr>
+<td>Length median / mean (words)</td>
+<td style="text-align: right;"><strong>3</strong> / 3.2; 10th-90th pct 1-6</td>
+</tr>
+<tr>
+<td>One-word titles</td>
+<td style="text-align: right;">22% (<em>Ambiguity, Usage, Thanks, Representation, Vader</em>)</td>
+</tr>
+<tr>
+<td>Case, where decidable (n = 411)</td>
+<td style="text-align: right;">Title Case 57%, sentence case 30%, mixed 13%</td>
+</tr>
+<tr>
+<td>Questions</td>
+<td style="text-align: right;">42 (7.7%)</td>
+</tr>
+<tr>
+<td>Colon (<em>Topic: subtopic</em>)</td>
+<td style="text-align: right;">48 (8.8%)</td>
+</tr>
+<tr>
+<td>Em-dash</td>
+<td style="text-align: right;">9 (<em>Why Open? --- Not just the warm inner glow</em>)</td>
+</tr>
+<tr>
+<td>Ending in a full stop</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Ending in <code>!</code></td>
+<td style="text-align: right;">1 (<em>Data! Data! Data!</em>)</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Case.</strong> He mostly uses Title Case (<em>Grammar Engineering Spiral</em>, <em>Authors Play with
+  Epigraphs</em>) but is not consistent: <em>The cross-lingual crossword (hints)</em>, <em>Trans-european
+  Influence</em>.</li>
+<li><strong>Question titles</strong> come in his <em>Wh-</em> forms: <em>Why HPSG?</em>, <em>Why Open?</em>, <em>Why Wordnet?</em>, <em>What
+  makes a good model?</em>, <em>What do we want?</em>, <em>Where do we fit in?</em>, <em>How did we do it?</em>, <em>Can we link
+  concepts?</em>, and <strong>Where do we go from here?</strong> (recurring). Also <em>So What?</em> before <em>Future Work</em> in
+  GWC 2019.</li>
+<li><strong>Colon titles</strong> are mostly running labels: <em>Methodology: Corpora</em>, <em>Results: Predictive power</em>,
+  <em>Our Focus: Chinese Learners (English natives)</em>, <em>The solution: an InterLingual Index (ILI)</em>.</li>
+<li><strong>Stock titles</strong> are frequent: <em>Results</em> 11, <em>Overview</em> 7-8, <em>References/Bibliography</em> 12,
+  <em>Acknowledg(e)ments</em> 10, <em>Conclusion(s)</em> 9, <em>Introduction</em> 8, <em>Summary</em> 7, <em>Future Work</em> 6
+  (+<em>ToDo</em> 3), <em>Thanks</em> 6, <em>Outline</em> 3 (as a first frame it is commoner, see below). He never uses
+  <em>Roadmap</em>, <em>Key Takeaways</em> or <em>Questions?</em>. <em>Motivation</em> and <em>Background</em> appear twice each.</li>
+<li><strong>Repeated titles</strong> within a deck are fine: two frames called <em>Digital Humanities</em>, <em>Why Open?</em>,
+  or <em>Zipf's meaning-frequency law</em> in a row, sometimes numbered (<em>Moses errors 1, 2, 3</em>).</li>
+<li><strong>Literary titles.</strong> Sherlock Holmes allusions appear in Holmes-corpus talks (<em>Data! Data!
+  Data!</em>, <em>The Adventure of the Readable Texts</em>). The NLB 2022 public talk titles every frame with
+  a book title and ends by asking <em>Did you spot the pattern in my slides?</em></li>
+</ul>
+<h2 id="punctuation-per-1000-words">Punctuation (per 1,000 words)</h2>
+<table class="table table-sm">
+<thead>
+<tr>
+<th>Mark</th>
+<th style="text-align: right;">Slides</th>
+<th style="text-align: right;">Papers (voice-profile.md)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Em-dash <code>---</code></td>
+<td style="text-align: right;">2.4 (60 in total; in 22 of 28 decks, at most 8 per deck)</td>
+<td style="text-align: right;">0.95</td>
+</tr>
+<tr>
+<td>En-dash as a dash</td>
+<td style="text-align: right;">0.44 (plus 0.44 numeric ranges)</td>
+<td style="text-align: right;">0.42</td>
+</tr>
+<tr>
+<td>Colon</td>
+<td style="text-align: right;">15.8</td>
+<td style="text-align: right;">6.0</td>
+</tr>
+<tr>
+<td>Semicolon</td>
+<td style="text-align: right;">3.2</td>
+<td style="text-align: right;">2.0</td>
+</tr>
+<tr>
+<td>Opening parenthesis</td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">13.8</td>
+</tr>
+<tr>
+<td><code>\ldots</code> / …</td>
+<td style="text-align: right;">4.0</td>
+<td style="text-align: right;">-</td>
+</tr>
+<tr>
+<td>Question mark</td>
+<td style="text-align: right;">4.3</td>
+<td style="text-align: right;">0.35</td>
+</tr>
+<tr>
+<td>Exclamation mark</td>
+<td style="text-align: right;">2.0</td>
+<td style="text-align: right;">~0</td>
+</tr>
+<tr>
+<td>Arrows (<code>$\rightarrow$</code>, <code>\To</code>, <code>\ra</code>, →) in prose</td>
+<td style="text-align: right;">1.7</td>
+<td style="text-align: right;">-</td>
+</tr>
+<tr>
+<td><em>e.g.</em> / <em>i.e.</em> / <em>etc.</em></td>
+<td style="text-align: right;">0.76 / 0.04 / 0.16</td>
+<td style="text-align: right;">0.61 / 0.17 / 0.10</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Colons</strong> are labels inside bullets (<em>Parser: …</em>, <em>Problem: …</em>, <em>Japanese: politeness,
+  evidentiality</em>) and lead-ins to sub-lists (<em>This gives us:</em>, <em>So far, we have:</em>).</li>
+<li><strong>Parentheses</strong> are the main aside device, at twice the paper rate.</li>
+<li><strong>Em-dashes</strong> are used on slides to join a label to a comment (<em>Wordnets: … --- bug fixes, minor
+  enhancements</em>, <em>I wrote many converters --- many checks</em>). They are spaced <code>---</code>, as in his papers.</li>
+<li><strong><em>etc.</em></strong> is replaced by a trailing <code>\ldots</code> (<em>Visitors/Interns: …</em>, <em>Maybe a talk series,
+  blogs, tutorials, …</em>).</li>
+<li><strong>Exclamation marks</strong> carry real enthusiasm about news or findings (<em>PWN had a loop!</em>, <em>This is
+  our debut presentation!</em>, <em>Come and visit us in beautiful Olomouc!</em>, <em>Actually look at your
+  data!</em>).</li>
+</ul>
+<h2 id="person-and-voice">Person and voice</h2>
+<table class="table table-sm">
+<thead>
+<tr>
+<th>Measure</th>
+<th style="text-align: right;">Count</th>
+<th style="text-align: right;">Per 1,000 words</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>we/our/us</em></td>
+<td style="text-align: right;">376</td>
+<td style="text-align: right;">15.0 (papers 19.7)</td>
+</tr>
+<tr>
+<td><em>I/my/me</em></td>
+<td style="text-align: right;">136</td>
+<td style="text-align: right;">5.5 (papers ~0)</td>
+</tr>
+<tr>
+<td><em>you/your</em></td>
+<td style="text-align: right;">88</td>
+<td style="text-align: right;">3.5</td>
+</tr>
+<tr>
+<td><em>let's</em></td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Slides use authorial <em>I</em>, papers never do.</strong> About two thirds of the <em>I/my/me</em> tokens are his
+  own: self-introductions (<em>I head the NTU Computational Linguistics Laboratory</em>, <em>I worked at NTT
+  in Japan on Machine Translation</em>), teaching (<em>I teach semantics and pragmatics</em>), opinion (<em>In my
+  personal opinion, Restricting access to information about human language … is immoral.</em>) and
+  asides (<em>Mostly done by me on weekends</em>, <em>Most people (me included) can't</em>). The rest are
+  inside linguistic examples.</li>
+<li><strong><em>We</em></strong> is the default for the work itself: <em>We want …</em> (15), <em>We need …</em> (10), <em>We would like
+  …</em> (5). He does not write <em>we hope</em> on slides, although his papers do.</li>
+<li><strong><em>You</em></strong> addresses the audience directly (<em>If you practice incorrectly, you reinforce
+  errors</em>, <em>Did you spot the pattern in my slides?</em>).</li>
+<li><strong>Imperatives</strong> (about 8% of bullets) are advice and to-do items (<em>Tailor your application to
+  the requirements of the call</em>, <em>Use CILI for open class words</em>, <em>Add illustrations</em>).</li>
+</ul>
+<h2 id="hedges-intensifiers-and-ai-tell-words-250k-words">Hedges, intensifiers and AI-tell words (25.0k words)</h2>
+<table class="table table-sm">
+<thead>
+<tr>
+<th>Word</th>
+<th style="text-align: right;">n</th>
+<th style="text-align: right;">/1k</th>
+<th>Word</th>
+<th style="text-align: right;">n</th>
+<th style="text-align: right;">/1k</th>
+<th>Word</th>
+<th style="text-align: right;">n</th>
+<th style="text-align: right;">/1k</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>should</td>
+<td style="text-align: right;">54</td>
+<td style="text-align: right;">2.2</td>
+<td>so</td>
+<td style="text-align: right;">57</td>
+<td style="text-align: right;">2.3</td>
+<td>also</td>
+<td style="text-align: right;">39</td>
+<td style="text-align: right;">1.6</td>
+</tr>
+<tr>
+<td>only</td>
+<td style="text-align: right;">33</td>
+<td style="text-align: right;">1.3</td>
+<td>very</td>
+<td style="text-align: right;">31</td>
+<td style="text-align: right;">1.2</td>
+<td>hard</td>
+<td style="text-align: right;">26</td>
+<td style="text-align: right;">1.0</td>
+</tr>
+<tr>
+<td>good</td>
+<td style="text-align: right;">23</td>
+<td style="text-align: right;">0.9</td>
+<td>just</td>
+<td style="text-align: right;">21</td>
+<td style="text-align: right;">0.8</td>
+<td>still</td>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">0.7</td>
+</tr>
+<tr>
+<td>would</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">0.6</td>
+<td>may</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">0.6</td>
+<td>could</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">0.6</td>
+</tr>
+<tr>
+<td>interesting</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">0.5</td>
+<td>easy</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">0.4</td>
+<td>typically</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">0.4</td>
+</tr>
+<tr>
+<td>useful</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">0.4</td>
+<td>easily</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">0.4</td>
+<td>really</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">0.3</td>
+</tr>
+<tr>
+<td>great / nice</td>
+<td style="text-align: right;">7 / 7</td>
+<td style="text-align: right;">0.3</td>
+<td>quite</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">0.2</td>
+<td>probably / actually</td>
+<td style="text-align: right;">4 / 5</td>
+<td style="text-align: right;">0.2</td>
+</tr>
+<tr>
+<td>perhaps / might / clearly / simply / rather</td>
+<td style="text-align: right;">1 each</td>
+<td style="text-align: right;">0.04</td>
+<td></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong><em>should</em></strong> is mostly normative (<em>Research should be open in principle</em>, <em>Problems should be
+  neither too hard or too easy</em>), not a hedge.</li>
+<li><strong>Plain evaluatives</strong> (<em>hard, easy, good, great, nice, interesting, useful</em>) are commoner than
+  on paper. <em>It is hard to …</em> is a stock bullet (<em>It is hard to get money to maintain wordnets</em>).</li>
+<li><strong><em>Of course</em></strong> occurs only 3 times.</li>
+</ul>
+<p><strong>AI-tell words.</strong> None of <em>delve, crucial, pivotal, comprehensive, seamless(ly), landscape,
+tapestry, realm, showcase, underscore, foster, meticulous, intricate, nuanced, multifaceted,
+streamline, empower, unlock, moreover, furthermore, additionally, notably, significant, thereby,
+indeed, nonetheless, subsequently, utilize, holistic, transformative, innovative, harness,
+elevate, navigate, ensure, vital, paradigm, synergy</em> occurs (synergy appears only in a section
+name). The rare hits are:</p>
+<ul>
+<li><em>leverage</em> 1: <em>we wanted to leverage existing work</em>.</li>
+<li><em>crucially</em> 1: <em>Crucially also linked to the same concepts</em>.</li>
+<li><em>essential</em> 5, used plainly: <em>Precise, timely feedback is essential</em>, <em>this is slow, but
+  essential</em>.</li>
+<li><em>key</em> 2.</li>
+<li><em>journey</em> 1.</li>
+<li><em>robust</em> 13, a technical term.</li>
+<li><em>novel</em> 4.</li>
+</ul>
+<h2 id="contrast-and-punchlines">Contrast and punchlines</h2>
+<ul>
+<li><strong>Contrast lines are rare.</strong> <em>not X but Y</em> appears in 8 frames (1.4%), <em>X, not Y</em> in 3,
+  <em>rather than</em> in 1 and <em>instead (of)</em> in 3. When contrast does appear it is a concession about a
+  limit: <em>Not perfect, but suitable for sense tagging</em>, <em>not complete, but getting there</em>, <em>Not
+  the most efficient way to annotate text, but you get a good result in the end</em>.</li>
+<li><strong>No framed antitheses.</strong> He does not use the slogan-style <em>It's not X, it's Y</em> at all.</li>
+<li><strong>Punchline lines are rare too.</strong> Only about 25 of the 389 list frames (6%) have any text after
+  the last list, and most of those are sources or footnotes (<em>Images from Wikipedia: …</em>). Real
+  takeaway lines number about 6:</li>
+<li><em>How can we build this efficiently? A language engineering problem</em> (2009)</li>
+<li><em>Our models are normally imperfect: we aim for iteratively improved approximations</em> (2019)</li>
+<li><em>Language only hints at meaning</em> (2022)</li>
+<li><em>Sadly, no one site has given us what we want, so like many before us, we ended up producing
+    our own.</em> (2018)</li>
+<li><strong>Takeaways sit inside the list.</strong> Where a frame has a slogan, it is usually a bullet: <em>Wordnets
+  are the trusted source!</em>, <em>Restrictive licenses are restrictive</em>, <em>More data is better data</em> (a
+  title).</li>
+</ul>
+<h2 id="visual-devices">Visual devices</h2>
+<table class="table table-sm">
+<thead>
+<tr>
+<th>Device</th>
+<th style="text-align: right;">Frames using it (of 562)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Any overlay (<code>\pause</code>, <code>&lt;n-&gt;</code>, <code>\only</code>, <code>\uncover</code>, <code>\onslide</code>)</td>
+<td style="text-align: right;"><strong>1</strong> (an animated demo session, TEL 2017)</td>
+</tr>
+<tr>
+<td><code>\textbf</code></td>
+<td style="text-align: right;">59 (10.5%)</td>
+</tr>
+<tr>
+<td><code>\textit</code> (mostly cited forms, not emphasis)</td>
+<td style="text-align: right;">52 (9%)</td>
+</tr>
+<tr>
+<td><code>\txx</code> (bold blue, his own macro)</td>
+<td style="text-align: right;">45 (8%)</td>
+</tr>
+<tr>
+<td><code>\ul</code> / underline</td>
+<td style="text-align: right;">30 (5%)</td>
+</tr>
+<tr>
+<td>colour commands (<code>\textcolor</code>, <code>\bl</code>, <code>\rd</code>, …)</td>
+<td style="text-align: right;">20 (3.6%)</td>
+</tr>
+<tr>
+<td><code>\emph</code></td>
+<td style="text-align: right;">8 (1.4%)</td>
+</tr>
+<tr>
+<td><code>\alert</code></td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>any emphasis at all</td>
+<td style="text-align: right;">154 (27%)</td>
+</tr>
+<tr>
+<td><code>block</code> / <code>exampleblock</code> / <code>alertblock</code></td>
+<td style="text-align: right;">13 / 0 / 0</td>
+</tr>
+<tr>
+<td><code>columns</code></td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Images (<code>\includegraphics</code>)</td>
+<td style="text-align: right;">52 frames (9%); 0-11 per deck, median 1</td>
+</tr>
+<tr>
+<td>Tables</td>
+<td style="text-align: right;">85 frames (15%)</td>
+</tr>
+<tr>
+<td>IGT examples / AVMs</td>
+<td style="text-align: right;">40 / 40 frames</td>
+</tr>
+<tr>
+<td>Inline citations (<code>\cite</code>)</td>
+<td style="text-align: right;">51 frames (9%)</td>
+</tr>
+<tr>
+<td>URLs (<code>\url</code>, <code>\href</code>)</td>
+<td style="text-align: right;">54 frames (10%)</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>No overlays.</strong> He builds nothing incrementally: every frame appears all at once.</li>
+<li><strong>Light emphasis.</strong> Emphasis is bold, blue bold (<code>\txx</code>) or underline on a key term, in about a
+  quarter of frames, and never <code>\alert</code>.</li>
+<li><strong>Layout.</strong> Layout is a full-width itemize. Content goes in boxes (blocks) or two columns
+  rarely or never.</li>
+<li><strong>Evidence.</strong> Evidence comes as tables, linguistic examples, AVMs and the occasional plot, with
+  a citation or URL in the bullet.</li>
+</ul>
+<h2 id="openings">Openings</h2>
+<p>The first content frame after the title page (n = 28):</p>
+<table class="table table-sm">
+<thead>
+<tr>
+<th>Opening</th>
+<th style="text-align: right;">Decks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>Outline</em> or <em>Overview</em> (a typed list of topics)</td>
+<td style="text-align: right;">14</td>
+</tr>
+<tr>
+<td><em>Introduction</em> (usually the claim or the problem in bullets: <em>We present a database of epigraphs …</em>)</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr>
+<td>A question title (<em>What do we want?</em>, <em>How can Technology Enhance Language Learning?</em>, <em>Why HPSG?</em>)</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td><em>Background</em> / <em>Self Introduction</em> (a short CV in bullets)</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td>Straight into the topic (<em>Digital Humanities</em>, <em>Pattern Recognition</em>)</td>
+<td style="text-align: right;">2</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Outlines are typed by hand.</strong> The <em>Outline</em> frame is usually a list of bullets, not
+  <code>\tableofcontents</code> (only 7 decks have a TOC frame).</li>
+<li><strong>No roadmap hook.</strong> No pre-2023 deck uses an <code>\AtBeginSection</code> roadmap. Only 10 of 28 use
+  <code>\section</code> at all.</li>
+<li><strong>Motivation comes early.</strong> It sits inside the first two or three frames as <em>Why X?</em>, <em>What do
+  we want?</em> or <em>Goals</em>, not as a frame titled <em>Motivation</em> (2 decks).</li>
+<li><strong>Invited talks start with himself.</strong> They often open with a self-introduction or lab
+  introduction (<em>I head …</em>, <em>I worked at NTT …</em>).</li>
+</ul>
+<h2 id="closings">Closings</h2>
+<p>The last frames, ignoring <em>References/Bibliography</em>:</p>
+<ul>
+<li><strong>Thanks or acknowledgements come last</strong> in 16 of 28 decks (<em>Thanks</em>, <em>Thank you</em>, <em>Thanks and
+  more</em>, <em>Acknowledg(e)ments</em> with grant numbers, <em>Thank you for your attention</em>). There is never
+  a <em>Questions?</em> frame.</li>
+<li><strong>References or a bibliography</strong> follow in 12 decks, usually conference and invited talks.</li>
+<li><strong>Conclusions/Summary</strong> frames appear in 10 decks. They restate what was built and its numbers:
+  <em>We have created a new sense-based sentiment lexicon …</em>, <em>The Egad system allows us to: …</em>, <em>We
+  presented annotation for sentiment at the lexical level …</em>. Summaries reuse whole bullets
+  across talks (<em>We are developing a system that will make it possible for the computer to drill
+  students and give feedback</em>).</li>
+<li><strong>Future work</strong> (<em>Future Work</em>, <em>ToDo</em>, <em>Where do we go from here?</em>, <em>Applications and Future
+  Work</em>) appears near the end in 11 decks. It comes <strong>before</strong> the conclusion in 5 (Egad, GWC
+  senti, WUT, HPSG 2022, TEL) but is the <strong>last content frame</strong> in 5 (LREC epigraph, GWC gnwn,
+  Alibaba HPSG, Wrocław 2022, NTU sharing).</li>
+<li><strong>Invitations</strong> close the internal and community talks: <em>Please Join in</em>, <em>Please drop by
+  anytime!</em>, <em>Come and visit us in beautiful Olomouc!</em>, <em>Welcome to GWC 2018</em>, and <em>Members</em>
+  lists in lab updates.</li>
+<li><strong>Release statements</strong> recur: <em>The data and code are released under an open licence at URL
+  (MIT)</em>, <em>Grammar, demo, testsets and results are available online URL</em>.</li>
+</ul>
+<h2 id="characteristic-phrasings-verbatim">Characteristic phrasings (verbatim)</h2>
+<ol>
+<li>"Restrictive licenses are restrictive" (LDK 2017)</li>
+<li>"Wordnets are the trusted source!" (GWC 2019, gnwn)</li>
+<li>"More data is better data" (frame title, WUT 2019)</li>
+<li>"Actually look at your data!" (WUT 2019)</li>
+<li>"Our models are normally imperfect: we aim for iteratively improved approximations" (Alibaba
+   2019)</li>
+<li>"Language only hints at meaning" (Palacký 2022)</li>
+<li>"Where do we go from here?" (frame title, Alibaba 2019; NTU 2019; Tokyo 2022)</li>
+<li>"Why Open? --- Not just the warm inner glow" (frame title, NTU sharing 2019)</li>
+<li>"Mostly done by me on weekends, some help from Lars Nygaard, John McCrae and of course the
+   individual projects." (Tokyo 2022)</li>
+<li>"Sadly, no one site has given us what we want, so like many before us, we ended up producing
+    our own." (LDL 2018)</li>
+<li>"Not perfect, but suitable for sense tagging" (Olinco 2018)</li>
+<li>"It is hard to get money to maintain wordnets" (LDK 2017)</li>
+<li>"Every new wordnet makes the network much richer" (NTU 2019; Tokyo 2022)</li>
+<li>"The students noticed things in their reports that I missed!" (LDL 2018)</li>
+<li>"So we must have human translators, if only to train their AI overlords!" (NLB 2022)</li>
+<li>"Most people (me included) can't" (Alibaba 2019)</li>
+<li>"So What?" (frame title before <em>Future Work</em>, GWC 2019)</li>
+<li>"Data! Data! Data!" (frame title, Holmes-corpus talks)</li>
+<li>"Tailor your application to the requirements of the call" (grantsmanship 2016)</li>
+<li>"In my personal opinion, Restricting access to information about human language, the great
+    achievement of our species, is immoral." (TUFS 2018)</li>
+</ol>
+<p>These show his habits:</p>
+<ul>
+<li>tautology and repetition used as wit (<em>restrictive licenses are restrictive</em>, <em>more data is
+  better data</em>);</li>
+<li>a plain admission of limits (<em>Not perfect, but …</em>, <em>still an unsolved problem</em>);</li>
+<li>credit to named people (students, interns, colleagues), with personal asides in parentheses;</li>
+<li>literary allusion when the corpus is literary;</li>
+<li>strong opinions on openness, stated in the first person.</li>
+</ul>
+<h2 id="where-practice-differs-from-skillmd-iii">Where practice differs from SKILL.md §III</h2>
+<table class="table table-sm">
+<thead>
+<tr>
+<th>SKILL.md §III says</th>
+<th>What his pre-2023 decks do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"Incremental revelation with overlays: setup → problem → solution"</td>
+<td>Overlays appear in 1 frame of 562. He shows the whole frame at once.</td>
+</tr>
+<tr>
+<td>"Roadmap slide early; return to it between sections"</td>
+<td>Half the decks open with a hand-typed <em>Outline/Overview</em>, but none returns to it between sections. There is no <code>\AtBeginSection</code> hook before 2023 (the template now has one), and 18 of 28 decks have no <code>\section</code> at all. The title is never <em>Roadmap</em>.</td>
+</tr>
+<tr>
+<td>"Color sparingly (blue or red for key points)"</td>
+<td>Matches: colour or <code>\txx</code> in about 11% of frames and <code>\alert</code> never. Emphasis of any kind appears in about 27% of frames.</td>
+</tr>
+<tr>
+<td>"2-3 levels of bullets maximum"</td>
+<td>Matches: never more than 3, and level 3 is only 3.5% of bullets. Level 2 is very common (40%).</td>
+</tr>
+<tr>
+<td>"'Key Takeaway' slide after complex sections: 1-2 sentences in large font"</td>
+<td>No such frames. Takeaways are bullets or a rare closing line (about 1% of frames).</td>
+</tr>
+<tr>
+<td>"'What We Did' slide … link back to motivation"</td>
+<td><em>Conclusions/Summary</em> in 10 of 28 decks, as restated achievements in bullets. Usually there is no explicit callback to the opening question.</td>
+</tr>
+<tr>
+<td>"What Should Researchers Do?": actionable recommendations</td>
+<td>Only in advice talks (grantsmanship <em>General Advice</em>, <em>Actually look at your data!</em>). Otherwise he gives release URLs and invitations to join.</td>
+</tr>
+<tr>
+<td>"End with contributions, not future work"</td>
+<td>Mixed. Future work is the last content frame in 5 decks, and in 5 more it comes just before the conclusion. The literal last frame is usually <em>Thanks/Acknowledgements</em> (16) or <em>References</em>.</td>
+</tr>
+<tr>
+<td>"Side-by-side comparison tables … include confidence intervals"</td>
+<td>Tables in 15% of frames. Confidence intervals do not appear.</td>
+</tr>
+<tr>
+<td>"Dedicate 3-4 slides to a worked running example"</td>
+<td>Often true in research talks (the synset for 虎, <em>Abigail</em> paraphrases, the 頭を掻いた example), but not in updates or invited overviews.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="using-this-profile">Using this profile</h2>
+<p><strong>Going forward (Francis, 2026-10-26):</strong> the lack of overlays and section roadmaps comes from
+years of writing slides in <code>foils</code>, which supported neither. He wants to use both more from now
+on, so rules 6 and 12 are not reasons to remove overlays or the <code>\AtBeginSection</code> roadmap from
+<code>template-beamer.tex</code>. For those, follow <code>SKILL.md</code> §III.</p>
+<ol>
+<li><strong>Bullet length.</strong> His median is 7 words per bullet (10th-90th pct 2-17), and only 5% of
+   bullets exceed 20 words. A deck whose median bullet is over 10 words, or with more than 10% of
+   bullets over 20 words, is unlike him.</li>
+<li><strong>Fragments without full stops.</strong> About 70% of his bullets are fragments, and 94% of all
+   bullets (88% even of full sentences) have no final full stop. A deck where most bullets are
+   full sentences ending in <code>.</code> is not his style. Capitalise the first word (79%).</li>
+<li><strong>Frame density.</strong> Typical frame: about 45 words, 4-6 bullets, two levels. Frames run from
+   0 (figure or table only) to about 85 words (90th pct). He does not use nearly empty
+   "one big sentence" frames, except for a closing line or a quotation.</li>
+<li><strong>Nesting.</strong> Use second-level bullets freely (40% of his bullets) and third-level rarely (under
+   5%). Never use four levels.</li>
+<li><strong>Titles.</strong> Short (median 3 words; 90% are 6 or fewer), mostly Title Case, never ending in a
+   full stop. About 1 title in 13 is a question (<em>Why X?</em>, <em>What do we want?</em>, <em>Where do we go from
+   here?</em>). Titles longer than 8 words, or many titles that are full declarative sentences, are
+   unlike him.</li>
+<li><strong>Overlays (past practice only).</strong> He used <code>\pause</code>/<code>&lt;n-&gt;</code> in 1 of 562 frames, a legacy of
+   <code>foils</code>. Do not flag overlays: he wants to use them more (see the note above).</li>
+<li><strong>Emphasis and boxes.</strong> At most one emphasised term per frame, in about a quarter of frames:
+   <code>\txx</code>, <code>\textbf</code> or <code>\ul</code>, never <code>\alert</code>. Blocks appear in about 2% of frames, columns in
+   none, and <code>exampleblock</code>/<code>alertblock</code> never.</li>
+<li><strong>Punctuation.</strong> Colons as labels (about 16 per 1,000 words) and parenthetical glosses (about
+   30 per 1,000; 17% of bullets end in <code>)</code>) are normal. Em-dashes run at about 2.4 per 1,000 words
+   and at most 8 in a deck, so more than 5 per 1,000 words is AI-like. A trailing <code>\ldots</code> replaces
+   <em>etc.</em> One or two genuine <code>!</code> per deck is normal.</li>
+<li><strong>Person.</strong> Use <em>we</em> for the work (about 15 per 1,000 words). Authorial <em>I</em> is fine on slides
+   (self-introduction, opinion, credit), unlike in his papers. Address the audience as <em>you</em>
+   occasionally.</li>
+<li><strong>Banned and rare words.</strong> Flag any of <em>delve, crucial, pivotal, comprehensive, seamless,
+    moreover, furthermore, additionally, notably, indeed, utilize, landscape, showcase, ensure,
+    vital</em>: none occurs in 25k words. He prefers plain evaluatives (<em>hard, easy, good, nice,
+    interesting</em>).</li>
+<li><strong>No slogan scaffolding.</strong> <em>Not X but Y</em> contrasts appear in about 1.4% of frames, and he
+    never uses <em>It's not X, it's Y</em>, <em>Key Takeaway</em> frames or a bold punchline under every list.
+    Flag more than one closing punchline line per 10 frames. His wit is a tautology or an
+    admission of limits (<em>Restrictive licenses are restrictive</em>, <em>Not perfect, but …</em>).</li>
+<li><strong>Opening and closing.</strong><ul>
+<li><strong>Open</strong> with a typed <em>Outline/Overview</em> list, <em>Introduction</em>, a self-introduction or a
+  <em>Why X?</em> question.</li>
+<li><strong>Close</strong> with <em>Conclusions/Summary</em> that restate what was built, with numbers, plus the
+  release URL and licence where relevant. Then <em>Acknowledgements</em> (with grant numbers) or
+  <em>Thanks</em>, then <em>References</em>.</li>
+<li>An invitation is welcome (<em>Please join in</em>, <em>Come and visit us</em>).</li>
+<li>Future work may come near the end, but he never ends with a <em>Questions?</em> frame.</li>
+</ul>
+</li>
+</ol></section>
+<section class="file"><p class="text-muted">File <code>voice-profile.md</code></p>
+<h1 id="francis-bond-voice-profile-descriptive">Francis Bond: Voice Profile (descriptive)</h1>
+<p>What Francis actually does in his own academic prose, measured from his pre-LLM papers. It
+complements <code>SKILL.md</code>, which says what he <em>recommends</em>. Use it to check whether a draft sounds like
+him, not just whether it avoids generic AI tells. Extracted 2026-10-25 (scripts and cleaned text
+were kept in a session scratchpad, not here).</p>
+<h2 id="corpus">Corpus</h2>
+<p>Sole- or first-authored by Francis, written before 2023, final version where a directory held
+drafts. Paths are relative to <code>~/papers</code>. Words = cleaned body text only: abstract and body kept;
+LaTeX, comments, math, tables, figures, lists, numbered examples/IGT, verbatim/code, footnote text,
+citations, bibliography and acknowledgements removed. Lists were dropped, so prose inside <code>itemize</code>
+is not counted.</p>
+<table class="table table-sm">
+<thead>
+<tr>
+<th>Year</th>
+<th>Venue</th>
+<th>Source</th>
+<th style="text-align: right;">Words</th>
+<th style="text-align: right;">Median sent.</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2005</td>
+<td>MT Summit X</td>
+<td><code>Summit/05/final.tex</code></td>
+<td style="text-align: right;">4,145</td>
+<td style="text-align: right;">19.5</td>
+</tr>
+<tr>
+<td>2006</td>
+<td>Lang. Res. &amp; Eval.</td>
+<td><code>LRE/2006/hinoki-lre.tex</code></td>
+<td style="text-align: right;">2,628</td>
+<td style="text-align: right;">18</td>
+</tr>
+<tr>
+<td>2008</td>
+<td>IWSLT</td>
+<td><code>IWSLT/2008/smt-para.tex</code></td>
+<td style="text-align: right;">2,995</td>
+<td style="text-align: right;">18</td>
+</tr>
+<tr>
+<td>2008</td>
+<td>LREC</td>
+<td><code>LREC/2008/wn-clip.tex</code> (sole)</td>
+<td style="text-align: right;">1,595</td>
+<td style="text-align: right;">17</td>
+</tr>
+<tr>
+<td>2008</td>
+<td>TALIP (journal sub.)</td>
+<td><code>TALIP/cl-multi-gen.tex</code></td>
+<td style="text-align: right;">5,028</td>
+<td style="text-align: right;">17</td>
+</tr>
+<tr>
+<td>2010</td>
+<td>Lang. Res. &amp; Eval.</td>
+<td><code>LRE/2010/wn-ja.tex</code></td>
+<td style="text-align: right;">3,483</td>
+<td style="text-align: right;">18</td>
+</tr>
+<tr>
+<td>2010</td>
+<td>Machine Translation</td>
+<td><code>MT/2010/deep-osmt.tex</code></td>
+<td style="text-align: right;">5,222</td>
+<td style="text-align: right;">19</td>
+</tr>
+<tr>
+<td>2012</td>
+<td>GWC</td>
+<td><code>GWC/2012/wn-license.tex</code></td>
+<td style="text-align: right;">2,443</td>
+<td style="text-align: right;">20</td>
+</tr>
+<tr>
+<td>2013</td>
+<td>ACL</td>
+<td><code>ACL/2013/wn-multi-ext.tex</code></td>
+<td style="text-align: right;">4,885</td>
+<td style="text-align: right;">19</td>
+</tr>
+<tr>
+<td>2014</td>
+<td>GWC</td>
+<td><code>GWC/2014/wn-multi-ce.tex</code></td>
+<td style="text-align: right;">3,659</td>
+<td style="text-align: right;">20</td>
+</tr>
+<tr>
+<td>2015</td>
+<td>ACL workshop</td>
+<td><code>ACL/2015/grm-eng-agile.tex</code></td>
+<td style="text-align: right;">2,807</td>
+<td style="text-align: right;">24</td>
+</tr>
+<tr>
+<td>2015</td>
+<td>HPSG</td>
+<td><code>HPSG/2015/camera-poss.tex</code></td>
+<td style="text-align: right;">2,444</td>
+<td style="text-align: right;">18.5</td>
+</tr>
+<tr>
+<td>2015</td>
+<td>LRE (journal sub., sole)</td>
+<td><code>LRE/2012/wn-multi.tex</code></td>
+<td style="text-align: right;">7,003</td>
+<td style="text-align: right;">17.5</td>
+</tr>
+<tr>
+<td>2016</td>
+<td>GWC</td>
+<td><code>svn/wn-cili/main.tex</code></td>
+<td style="text-align: right;">3,001</td>
+<td style="text-align: right;">20</td>
+</tr>
+<tr>
+<td>2018</td>
+<td>LREC</td>
+<td><code>LREC/2018/lrec-2018-epigraph.tex</code></td>
+<td style="text-align: right;">1,792</td>
+<td style="text-align: right;">19</td>
+</tr>
+<tr>
+<td>2019</td>
+<td>GWC</td>
+<td><code>GWC/2019/gnwn/main.tex</code></td>
+<td style="text-align: right;">2,070</td>
+<td style="text-align: right;">18</td>
+</tr>
+<tr>
+<td>2019</td>
+<td>GWC</td>
+<td><code>GWC/2019/gwc-wn-senti/main.tex</code></td>
+<td style="text-align: right;">4,355</td>
+<td style="text-align: right;">19</td>
+</tr>
+<tr>
+<td>2019</td>
+<td>GWC</td>
+<td><code>GWC/2019/zipf/zipf-gwc.tex</code></td>
+<td style="text-align: right;">3,184</td>
+<td style="text-align: right;">20</td>
+</tr>
+<tr>
+<td>2020</td>
+<td>LREC</td>
+<td><code>LREC/2020/omw/2020-lrec-omw.tex</code></td>
+<td style="text-align: right;">3,630</td>
+<td style="text-align: right;">22</td>
+</tr>
+<tr>
+<td>2022</td>
+<td>LREC</td>
+<td><code>LREC/2022/Sensen/main.tex</code></td>
+<td style="text-align: right;">4,283</td>
+<td style="text-align: right;">20</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>20 papers</strong></td>
+<td></td>
+<td style="text-align: right;"><strong>70,652</strong></td>
+<td style="text-align: right;"><strong>19</strong></td>
+</tr>
+</tbody>
+</table>
+<p>That is 3,446 sentences and 1,051 paragraphs.</p>
+<p><strong>Caveats.</strong> Most of these papers have coauthors who edited the text; Summit 2005 (Oepen et al.),
+CILI 2016 (Vossen, McCrae, Fellbaum) and Zipf/sentiment 2019 (Wrocław coauthors) show the most
+outside phrasing. Only <code>wn-clip</code> and <code>wn-multi</code> are sole-authored, and <code>wn-multi</code> is a draft with
+FIXMEs. <code>GWC/2021/trans/main.tex</code> is a copy of <code>gnwn</code>, so <code>gnwn</code> was used. Left out on purpose:
+<code>teachtag</code> 2021 (long student-written sections), <code>HPSG/2022</code> ltdb (text reused from Hashimoto et
+al.), slides, posters and grant documents. The counts are regex heuristics: the passive rate is
+rough and the sentence splitter is imperfect around inline lists. Citations were deleted before
+counting, so the parenthesis counts are his own asides only.</p>
+<h2 id="sentence-and-paragraph-length">Sentence and paragraph length</h2>
+<table class="table table-sm">
+<thead>
+<tr>
+<th>Measure</th>
+<th style="text-align: right;">Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sentence median / mean (words)</td>
+<td style="text-align: right;">19 / 20.5</td>
+</tr>
+<tr>
+<td>10th / 25th / 75th / 90th percentile</td>
+<td style="text-align: right;">9 / 13 / 26 / 34</td>
+</tr>
+<tr>
+<td>SD of sentence length</td>
+<td style="text-align: right;">10.0</td>
+</tr>
+<tr>
+<td>Very short (&lt; 8 words)</td>
+<td style="text-align: right;">4.8%</td>
+</tr>
+<tr>
+<td>Long (&gt;= 40 words)</td>
+<td style="text-align: right;">4.9%</td>
+</tr>
+<tr>
+<td>Mean difference between adjacent sentences</td>
+<td style="text-align: right;">10 words</td>
+</tr>
+<tr>
+<td>Paragraph median / mean (sentences)</td>
+<td style="text-align: right;">3 / 3.3 (10th-90th: 1-6)</td>
+</tr>
+<tr>
+<td>One-sentence paragraphs</td>
+<td style="text-align: right;">18% (some are artefacts of removing lists/tables)</td>
+</tr>
+<tr>
+<td>Paragraphs (&gt;= 3 sentences) with all sentences within ±2 words of each other</td>
+<td style="text-align: right;">3%</td>
+</tr>
+<tr>
+<td>Median within-paragraph spread (longest - shortest)</td>
+<td style="text-align: right;">16 words</td>
+</tr>
+</tbody>
+</table>
+<p>The medians are stable over 17 years (17-22 per paper). Later papers run slightly longer. Length
+varies a lot from one sentence to the next: a 9-word sentence often sits beside a 30-word one.</p>
+<h2 id="punctuation-per-1000-words">Punctuation (per 1,000 words)</h2>
+<table class="table table-sm">
+<thead>
+<tr>
+<th>Mark</th>
+<th style="text-align: right;">Rate</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Em-dash <code>---</code></td>
+<td style="text-align: right;">0.95</td>
+<td>Spaced (<code>---</code>) 52 times, unspaced 11. None at all in 8 of the 20 papers; clustered in a few (LRE 2010: 13, ACL 2015: 12).</td>
+</tr>
+<tr>
+<td>En-dash as a dash</td>
+<td style="text-align: right;">0.42</td>
+<td>Plus 0.30 for numeric ranges</td>
+</tr>
+<tr>
+<td>Semicolon</td>
+<td style="text-align: right;">2.0</td>
+<td></td>
+</tr>
+<tr>
+<td>Colon</td>
+<td style="text-align: right;">6.0</td>
+<td>Mostly before lists, examples and "two questions: (i)... (ii)"</td>
+</tr>
+<tr>
+<td>Parentheses (own asides, citations excluded)</td>
+<td style="text-align: right;">13.8</td>
+<td>About 1 for every 3.5 sentences: abbreviations, glosses, counts, asides</td>
+</tr>
+<tr>
+<td>Footnotes</td>
+<td style="text-align: right;">2.05</td>
+<td>About 7 per paper (counted before stripping; includes <code>\furl</code> URL footnotes)</td>
+</tr>
+<tr>
+<td><em>e.g.</em> / <em>i.e.</em></td>
+<td style="text-align: right;">0.61 / 0.17</td>
+<td>Followed by a comma in about 45% of cases</td>
+</tr>
+<tr>
+<td><em>etc.</em> / <em>and so on</em></td>
+<td style="text-align: right;">0.10 / 0.14</td>
+<td></td>
+</tr>
+<tr>
+<td>Question marks</td>
+<td style="text-align: right;">0.35</td>
+<td>Rare; some are research questions (<em>two questions: (i)...?</em>)</td>
+</tr>
+<tr>
+<td>Contractions</td>
+<td style="text-align: right;">0.16</td>
+<td>Essentially never</td>
+</tr>
+</tbody>
+</table>
+<p>Spelling is mixed and mostly American, probably set by the venue or a coauthor: <em>-ize</em> 190, <em>-ise</em>
+about 76 including false hits; <em>license</em> 150, <em>licence</em> 6; <em>labelled</em> 5, <em>labeled</em> 2; <em>colour/color</em>
+6/8.</p>
+<h2 id="person-and-voice">Person and voice</h2>
+<table class="table table-sm">
+<thead>
+<tr>
+<th>Measure</th>
+<th style="text-align: right;">Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>we/our/us</em></td>
+<td style="text-align: right;">19.7 per 1,000 words</td>
+</tr>
+<tr>
+<td>Authorial <em>I/my/me</em></td>
+<td style="text-align: right;">about 0 (all 17 tokens are inside examples)</td>
+</tr>
+<tr>
+<td>Sentences starting <em>We</em></td>
+<td style="text-align: right;">11.7%</td>
+</tr>
+<tr>
+<td>Sentences with a be + participle passive (rough)</td>
+<td style="text-align: right;">28.5%</td>
+</tr>
+<tr>
+<td><em>this paper</em></td>
+<td style="text-align: right;">0.92 per 1,000 words (about 3 per paper)</td>
+</tr>
+<tr>
+<td><em>In this paper we...</em></td>
+<td style="text-align: right;">22 times without a comma, 10 with one</td>
+</tr>
+</tbody>
+</table>
+<p>His commonest <em>we</em> + verb pairs: <em>we have</em> (103), <em>we can</em> (56), <em>we are</em> (54), <em>we will</em> (45), <em>we
+also</em> (44), <em>we use</em> (41), <em>we show</em> (31), <em>we would</em> (24), <em>we look</em> (18), <em>we give</em> (18), <em>we
+then</em> (16), <em>we discuss</em> (16), <em>we describe</em> (15). <em>We propose</em> (8) and <em>we believe</em> (4) are rare,
+and <em>we argue</em> and <em>we claim</em> do not appear.</p>
+<p>Passives are common, despite the guide. They appear in descriptions of methods and results (<em>are
+shown in Table 1</em>, <em>was tagged</em>, <em>is linked</em>), not in the <em>It is shown that</em> frame, which does not
+appear.</p>
+<h2 id="openings">Openings</h2>
+<p><strong>Introductions (first sentence, n = 20).</strong> 11 open with a general fact, a definition or some
+history of the field (<em>It is rare for languages to...</em>, <em>An epigraph is a quotation at...</em>, <em>Within
+10 years of the release of Wordnet...</em>). 8 announce the paper (<em>In this paper we
+describe/consider/answer/present...</em>, <em>This paper is motivated by...</em>, <em>The aim of this paper
+is...</em>). 1 opens with a goal (<em>We wish to create a lexicon covering...</em>). None opens with a
+literature review or a sweeping claim about the importance of the field. A roadmap paragraph (<em>In
+Section 2 we...</em>) almost always comes near the end of the introduction.</p>
+<p><strong>Sections (n = 267):</strong> <em>The</em> 19%, <em>We</em> 15%, <em>In this section/paper</em> 12%, <em>This</em> 4.5%, <em>In order to</em>
+3.7%. A section usually starts by saying what it does (<em>In this section we...</em>) or with <em>We</em> + verb.</p>
+<p><strong>Ordinary paragraphs (n = 784):</strong> <em>The</em> + topic noun 19%, <em>We</em> 11%, <em>There is/are</em> 3.6%, <em>Finally</em>
+2.6%. 6% point at a table or figure in the first sentence (<em>The automatic evaluation results are
+given in Table 1.</em>). These openers are plain topic sentences: they rarely start with a transition
+word and never with a rhetorical question.</p>
+<h2 id="hedges-intensifiers-and-words-he-avoids-counts-in-707k-words">Hedges, intensifiers, and words he avoids (counts in 70.7k words)</h2>
+<table class="table table-sm">
+<thead>
+<tr>
+<th>Word</th>
+<th style="text-align: right;">n</th>
+<th style="text-align: right;">/1k</th>
+<th>Word</th>
+<th style="text-align: right;">n</th>
+<th style="text-align: right;">/1k</th>
+<th>Word</th>
+<th style="text-align: right;">n</th>
+<th style="text-align: right;">/1k</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>should</td>
+<td style="text-align: right;">112</td>
+<td style="text-align: right;">1.5</td>
+<td>would</td>
+<td style="text-align: right;">104</td>
+<td style="text-align: right;">1.4</td>
+<td>could</td>
+<td style="text-align: right;">73</td>
+<td style="text-align: right;">1.0</td>
+</tr>
+<tr>
+<td>may</td>
+<td style="text-align: right;">60</td>
+<td style="text-align: right;">0.8</td>
+<td>typically</td>
+<td style="text-align: right;">29</td>
+<td style="text-align: right;">0.4</td>
+<td>appear(s)</td>
+<td style="text-align: right;">26</td>
+<td style="text-align: right;">0.37</td>
+</tr>
+<tr>
+<td>generally</td>
+<td style="text-align: right;">25</td>
+<td style="text-align: right;">0.35</td>
+<td>relatively</td>
+<td style="text-align: right;">22</td>
+<td style="text-align: right;">0.3</td>
+<td>likely</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">0.17</td>
+</tr>
+<tr>
+<td>seem(s/ed)</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">0.17</td>
+<td>might</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">0.1</td>
+<td>perhaps</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">0.04</td>
+</tr>
+<tr>
+<td>very</td>
+<td style="text-align: right;">73</td>
+<td style="text-align: right;">1.0</td>
+<td>just</td>
+<td style="text-align: right;">45</td>
+<td style="text-align: right;">0.6</td>
+<td>rather</td>
+<td style="text-align: right;">29</td>
+<td style="text-align: right;">0.4</td>
+</tr>
+<tr>
+<td>interesting(ly)</td>
+<td style="text-align: right;">26</td>
+<td style="text-align: right;">0.37</td>
+<td>easily</td>
+<td style="text-align: right;">26</td>
+<td style="text-align: right;">0.35</td>
+<td>clearly</td>
+<td style="text-align: right;">17</td>
+<td style="text-align: right;">0.24</td>
+</tr>
+<tr>
+<td>quite</td>
+<td style="text-align: right;">17</td>
+<td style="text-align: right;">0.24</td>
+<td>simply</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">0.2</td>
+<td>unfortunately</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">0.16</td>
+</tr>
+<tr>
+<td>really</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">0.13</td>
+<td>certainly</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">0.06</td>
+<td>obviously</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0.01</td>
+</tr>
+</tbody>
+</table>
+<p>So he does use the guide's "banned" hedges and intensifiers, but at a low rate: <em>very</em> about once
+every 47 sentences, <em>clearly/quite/simply</em> about once per paper. <em>Of course</em> (23, 0.33/1k) and
+<em>Unfortunately</em> are his characteristic attitude markers.</p>
+<p><strong>Words common in generic AI prose (whole corpus).</strong> Zero occurrences of <em>delve, leverage(s/ing),
+landscape, tapestry, realm, pivotal, showcase, underscore, foster, meticulous, intricate, nuanced,
+multifaceted, streamline, empower, unlock, thereby, indeed, nonetheless, subsequently,</em> bare
+<em>utilize</em>, or the phrases <em>it is worth noting</em>, <em>it is important to note</em>, <em>plays a crucial/key
+role</em>, <em>in the realm of</em>, <em>to the best of our knowledge</em>, <em>it should be noted</em>. Only 1-3 each of
+<em>moreover</em> (1) and <em>furthermore</em> (2), both only in the coauthor-heavy Summit and CILI papers,
+<em>comprehensive</em> 1, <em>seamless</em> 1, <em>crucial(ly)</em> 3, <em>leveraged</em> 1, <em>a wide range of</em> 1, <em>in other
+words</em> 1, <em>for instance</em> 1. Low: <em>additionally</em> 4, <em>notably</em> 5, <em>novel</em> 5, <em>significant(ly)</em> 15
+(mostly statistical). <em>robust</em> (15) is a technical term (robust parsing/MT), not praise. Common:
+<em>thus</em> 53 (0.75/1k, mostly mid-sentence) and <em>in order to</em> 46 (0.65/1k).</p>
+<h2 id="transitions-sentence-initial-of-all-sentences">Transitions (sentence-initial, % of all sentences)</h2>
+<p><strong>Favoured:</strong> For example 2.0, However 1.7, Finally 1.5, Because 1.0, In addition 0.96, In this
+paper 0.87, While 0.6, Further 0.6, In particular 0.5, Although 0.44, In general / Currently / First
+0.4 each, Therefore 0.38, Of course / Similarly / Unfortunately 0.23-0.26.</p>
+<p><strong>Rare or absent:</strong> <strong>But 0</strong>, Indeed 0, So 0.17, Also 0.15, And 0.09, In contrast 0.09,
+Furthermore 0.06, Secondly 0.06, Moreover 0.03, Additionally 0.03, Hence / Consequently 0.03 each.</p>
+<p>Comma habits: <em>However,</em> nearly always takes a comma (57 of 61). <em>For example,</em> takes one 49 times
+out of 59. <em>Finally, we</em> (16) is commoner than <em>Finally we</em> (7). <em>In addition</em> is split evenly with
+and without a comma. Mid-sentence <em>but</em> is common (225 tokens, 158 of them <em>, but</em>), so his
+contrasts go inside the sentence. Mid-sentence <em>, however,</em> occurs only twice.</p>
+<h2 id="characteristic-phrasings-verbatim">Characteristic phrasings (verbatim)</h2>
+<ol>
+<li>"In this paper we consider two questions." (TALIP 2008)</li>
+<li>"It is rare for languages to have many freely available lexical semantic resources." (LRE 2010)</li>
+<li>"In general, the freer the license, the more a wordnet appears to be used." (GWC 2012)</li>
+<li>"Our first reaction was shock --- of course there are wordnets for French and Italian." (GWC
+   2012)</li>
+<li>"One is pedagogical --- it is useful to have pictures in learners' dictionaries." (LREC 2008)</li>
+<li>"Of course, semantic transfer does not solve all the problems of machine translation." (MT 2010)</li>
+<li>"In practice, adding a new language turned out to be difficult for two reasons." (GWC 2012)</li>
+<li>"We find some encouragement in the success of Jim Breen's EDICT." (MT Summit 2005)</li>
+<li>"We hope to find out." (MT Summit 2005)</li>
+<li>"The more data there is, the better it should work." (TALIP 2008)</li>
+<li>"Unfortunately, there are limits to how much bilingual data exists." (IWSLT 2008)</li>
+<li>"This makes clip art more attractive than photos, although ideally we would like both." (LREC
+    2008)</li>
+</ol>
+<p>These show his habits: he counts things out loud (<em>two questions</em>, <em>two reasons</em>, <em>three main
+differences</em>, <em>There are several...</em>); he uses <em>the X-er, the Y-er</em> comparisons; he admits limits
+with <em>Of course</em> and <em>Unfortunately</em>; he writes plain Anglo-Saxon verbs (<em>find, look, give, take,
+make</em>); he occasionally shows a personal reaction (<em>shock</em>, <em>encouragement</em>); and he states what he
+wants (<em>we would like</em>, 14 times; <em>we hope</em>, 11).</p>
+<h2 id="conclusions">Conclusions</h2>
+<p>The heading is "Conclusion(s)" in about half the papers and "Discussion and Future Work" or
+"Conclusion and Future Work" in the rest. Median length is about 230 words (range 42-1,080).</p>
+<table class="table table-sm">
+<thead>
+<tr>
+<th>Part</th>
+<th>Pattern (of 19 with a conclusion)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>First sentence</td>
+<td><em>We have created/surveyed/introduced/implemented...</em> 9; <em>In this paper we presented/described...</em> 4; <em>We presented</em> / <em>This paper presents</em> 2; a general claim 4 (<em>The aims of descriptive linguists and computational linguists are very similar</em>)</td>
+</tr>
+<tr>
+<td>Body</td>
+<td>Restates concrete numbers (<em>98% of the core classes</em>; <em>0.83, slightly below human (0.88)</em>)</td>
+</tr>
+<tr>
+<td>Last thing</td>
+<td>A contribution, finding or position about 9 (<em>"we aim to make substantive research possible for anyone"</em>, Summit 2005); future work about 5, often as a list (<em>"In future work, we will: (i)..."</em>, <em>"We have some ideas for future work:"</em>); a release statement about 4 (<em>"The data and code are released at URL under an open license (MIT)."</em>)</td>
+</tr>
+</tbody>
+</table>
+<p>Release and licence statements are a hallmark. There are no grand closing sentences (<em>paves the
+way</em>, <em>opens new avenues</em>).</p>
+<h2 id="headings-and-structure">Headings and structure</h2>
+<p>Added 2026-10-26 from the same 20 papers, counting uncommented sectioning commands in the main
+<code>.tex</code> file (<code>\input</code> files not followed).</p>
+<table class="table table-sm">
+<thead>
+<tr>
+<th>Command</th>
+<th style="text-align: right;">Total</th>
+<th style="text-align: right;">Papers using it</th>
+<th style="text-align: right;">Per 1,000 words*</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>\section</code></td>
+<td style="text-align: right;">135</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">1.2</td>
+</tr>
+<tr>
+<td><code>\subsection</code></td>
+<td style="text-align: right;">130</td>
+<td style="text-align: right;">19</td>
+<td style="text-align: right;">1.2</td>
+</tr>
+<tr>
+<td><code>\subsubsection</code></td>
+<td style="text-align: right;">37</td>
+<td style="text-align: right;">11 (17 of them in one long LRE draft)</td>
+<td style="text-align: right;">0.3</td>
+</tr>
+<tr>
+<td><code>\paragraph</code></td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">3 (MT 2010: 4, GWC 2012: 3, ACL 2015: 1)</td>
+<td style="text-align: right;">0.07</td>
+</tr>
+</tbody>
+</table>
+<p>*Per 1,000 words of raw source (about 108k words), not the cleaned word counts above.</p>
+<p>He structures papers with sections and subsections and almost never with run-in <code>\paragraph</code>
+headings: 17 of the 20 papers have none. Recent AI-assisted papers use far more: the Cygnet paper
+(GWC 2027) has 3 <code>\paragraph</code> (about 0.6 per 1,000 words), and the LMF paper (GWC 2027) has 6 in
+one section (about 1.1 per 1,000 words). Those six came in through an Overleaf sync, so whether a
+coauthor or an assistant wrote them is not recorded.</p>
+<h2 id="titles">Titles</h2>
+<p>Source: every <code>\title{}</code> in non-slide <code>.tex</code> files under <code>~/papers</code> where Francis is an author,
+1994-2026. After removing duplicates, drafts, notes, grant documents and garbled Japanese titles,
+208 remain. <strong>118 (57%) are first-authored.</strong> Draft variants push up the descriptive share, because
+the playful titles tend to be the final published ones.</p>
+<table class="table table-sm">
+<thead>
+<tr>
+<th>Type</th>
+<th style="text-align: right;">All (208)</th>
+<th style="text-align: right;">First-authored (118)</th>
+<th style="text-align: right;">Before 2010 / 2010 on</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Plain descriptive</td>
+<td style="text-align: right;">88.5%</td>
+<td style="text-align: right;">88.1%</td>
+<td style="text-align: right;">91.8% / 84.7%</td>
+</tr>
+<tr>
+<td>Pun or wordplay</td>
+<td style="text-align: right;">5.3% (11)</td>
+<td style="text-align: right;">6.8% (8)</td>
+<td style="text-align: right;">3.6% / 7.1%</td>
+</tr>
+<tr>
+<td>Self-exemplifying</td>
+<td style="text-align: right;">3.8% (8)</td>
+<td style="text-align: right;">1.7% (2)</td>
+<td style="text-align: right;">1.8% / 6.1%</td>
+</tr>
+<tr>
+<td>Allusion or quotation</td>
+<td style="text-align: right;">2.4% (5)</td>
+<td style="text-align: right;">3.4% (4)</td>
+<td style="text-align: right;">2.7% / 2.0%</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Puns and wordplay:</strong> <em>Still Tagging an Aligned Japanese/English Corpus</em> (1996, a sequel title);
+  <em>Anchoring Floating Quantifiers in Japanese-to-English MT</em> (1998); <em>High Precision Treebanking ---
+  Blazing Useful Trees Using POS Information</em> (2004); <em>Toward An Epic Epigraph Graph</em> (2018);
+  <em>Semantic Transformer --- Using Wordnet to Transform Texts</em> (2021); <em>Metonymy is more multilingual
+  than metaphor</em> (2025); <em>The DELPH-IN Grammary</em> (2026). Not first-authored: <em>... Grafting Treebank
+  Maintenance into the Grammar Revision Cycle</em> (2004).</li>
+<li><strong>Self-exemplifying:</strong> <em>Making English Possessed Idioms Our Own</em> (2013); <em>Feeling our way to an
+  analysis of English possessed idioms</em> (2015). Not first-authored: <em>Losing one's mind over meaning:
+  Analysing possessive idioms</em> (2015); <em>Multiword Expressions: A Pain in the Neck for NLP</em> (2002);
+  <em>Wow! What a useful extension! Introducing Non-Referential Concepts...</em> (2018); <em>Singlish Where
+  Got Rules One?</em> (2022).</li>
+<li><strong>Allusions:</strong> <em>Sense and Sentiment</em> (2022, Austen); <em>How much does wordnet cover? A close reading
+  of The Adventures of the Speckled Band and Dancing Men</em> (2015); <em>Yet another classification of
+  Numeral Classifiers</em> (2007, the "yet another" convention); <em>A Manifesto for Open Source Lexicons</em>
+  (2002).</li>
+<li><strong>Descriptive (the norm):</strong> <em>Linking and Extending an Open Multilingual Wordnet</em>; <em>A Survey of
+  WordNets and their Licenses</em>; <em>Some Issues with Building a Multilingual Wordnet</em>. Recurring
+  frames: <em>X through Y</em> (<em>Parsing/Disambiguation/Treebanking through Translation</em>), <em>Toward(s) X</em>,
+  <em>Some Issues with X</em>, and <em>X in Japanese-to-English MT</em> in the 1990s.</li>
+</ul>
+<p><strong>Shape.</strong> 34 of the 208 titles (16%) have a subtitle after a colon or <code>---</code>. Half of the playful
+titles (12 of 24) have one, and the playful part comes first: <em>Pun --- plain description</em>, or <em>Pun:
+plain description</em>. Questions are rare (4): <em>How many senses should a word have?</em> One draft title
+literally reads <em>Grammar Writing as Software Development --- Snappy subtitle here</em>.</p>
+<p><strong>Verdict.</strong> He is right that he likes puns and self-exemplifying titles, especially since 2010 and
+for possessive idioms, but they are the exception (about 1 title in 9), not his default. The
+self-exemplifying titles cluster on idioms and Singlish, where the phenomenon fits into a title.
+Several of the best are on papers his students or coauthors led.</p>
+<h2 id="using-this-profile">Using this profile</h2>
+<ol>
+<li><strong>Sentence length.</strong> His median is about 19 words; 10% of sentences are under 9 words and 10%
+   over 34. A paragraph of three or more sentences that all fall within ±2 words of each other (3%
+   of his) is unlike him, and so is a draft whose median is outside 15-24.</li>
+<li><strong>Paragraphs.</strong> Usually 2-5 sentences (median 3). Each opens with a plain topic sentence (<em>The</em> +
+   noun, <em>We</em> + verb, <em>There are</em>), not a transition word.</li>
+<li><strong>Banned transitions.</strong> He essentially never uses <em>Moreover</em>, <em>Furthermore</em>, <em>Additionally</em>,
+   <em>Indeed</em>, <em>Notably</em> or <em>Consequently</em> at the start of a sentence (each under 0.1% of sentences),
+   and never <em>it is worth noting</em>, <em>delve</em>, <em>leverage</em>, <em>landscape</em>, <em>crucial</em>, <em>pivotal</em> or
+   <em>comprehensive</em>. Flag any of these. Use <em>In addition</em>, <em>Further</em>, <em>Also</em> or nothing instead.</li>
+<li><strong>No sentence-initial <em>But</em></strong> (0 in 3,446 sentences). His contrasts go inside the sentence with
+   <em>, but</em> or open with <em>However,</em> (1.7% of sentences, nearly always with a comma). More than one
+   <em>However</em> per 30 sentences is too many.</li>
+<li><strong>Dashes and punctuation.</strong> Em-dashes about 1 per 1,000 words (spaced <code>---</code>), and many of his
+   papers have none. More than 3 per 1,000 words is AI-like. Semicolons about 2 and colons about 6
+   per 1,000 words. Parentheses are frequent (about 14 per 1,000 words), so asides belong in
+   parentheses rather than in dashes.</li>
+<li><strong><em>We</em>, not <em>I</em>.</strong> <em>We</em> about 20 per 1,000 words; about 12% of sentences start with <em>We</em>.
+   No authorial <em>I</em>, even in sole-authored papers. Passives are fine for method and results
+   (about 28% of sentences).</li>
+<li><strong>Hedges and intensifiers.</strong> Modals <em>should/would/could/may</em> run at 0.8-1.5 per 1,000 words and
+   <em>very</em> at about 1; <em>perhaps</em> and <em>might</em> hardly ever. More than one <em>clearly/simply/quite</em> per
+   page is not him. <em>Of course</em> and <em>Unfortunately</em> are acceptable, and they are the usual way he
+   concedes a limitation.</li>
+<li><strong>Introduction.</strong> Opens with a concrete fact, definition or gap, or with <em>In this paper we...</em>
+   (usually no comma). End it with a roadmap paragraph. No sweeping claims about how important the
+   field is.</li>
+<li><strong>Conclusion.</strong> Open with <em>We have [created/shown/...]</em> and restate the key numbers. Then either
+   say where the data and code are released and under which licence, or list future work. Never use
+   a grand closing line (<em>paves the way</em>).</li>
+<li><strong>Headings.</strong> Use <code>\section</code> and <code>\subsection</code>, and <code>\subsubsection</code> only in long papers.
+    He almost never uses run-in <code>\paragraph</code> headings (8 in 20 papers; 17 papers have none), so
+    don't add them. Where a draft has a run of them, propose subsections or plain topic sentences
+    instead. Two or more <code>\paragraph</code> in a short paper is unlike him.</li>
+<li><strong>Titles.</strong> The default is plain and descriptive. When a title can be playful, use the <em>Pun ---
+    plain description</em> shape, and prefer a title that exemplifies its phenomenon (an idiom paper
+    titled with an idiom). Offer a pun as one option, alongside a plain alternative.</li>
+</ol></section>
+<hr>
+<p class="small text-muted">Licence: CC BY 4.0.
+  <a href="index.html">All skills</a> &middot; <a href="../">AI Help Desk</a></p>
+</main>
+</body>
+</html>
